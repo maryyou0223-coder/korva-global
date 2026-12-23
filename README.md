@@ -1,6 +1,6 @@
-# KORVA — Global Sourcing Website
+# KORVA — Global Trade & Sourcing Website
 
-Single-page bilingual (EN / KO) website for **KORVA**, an independent Korean export sourcing desk based in Daegu, South Korea.
+Single-page bilingual (EN / KO) website for **KORVA**, a South Korea-based export sourcing desk.
 
 - **Live (EN default):** https://maryyou0223-coder.github.io/korva-global/
 - **Korean link:** https://maryyou0223-coder.github.io/korva-global/?lang=ko
@@ -33,7 +33,7 @@ Searching for `suinyu.korva` or `+82` in `index.html` finds every spot.
 - Default language is **English**; the EN / KO switch is in the top-right corner. The choice is remembered in the browser, and `?lang=ko` / `?lang=en` in the URL forces a language. The page title, form placeholders and option labels also switch.
 - The inquiry form does not send or store data anywhere: it opens the visitor's email app with the message pre-filled (`mailto:suinyu.korva@gmail.com`), and says so on the page.
 - No analytics, no cookies, no external scripts other than Google Fonts and the Pretendard CDN.
-- No fabricated company registration number, legal entity suffix, staff count, revenue or partner numbers are used. Stated facts: independent export sourcing desk, Daegu, South Korea; founder Suin Yu · Global Sourcing Lead; zero sourcing fee for buyers (manufacturer referral commission); direct contracts/payment between buyer and manufacturer.
+- No fabricated company registration number, legal entity suffix, office address, staff count, revenue or partner numbers are used. Stated facts: KORVA export sourcing desk, South Korea; contact person Suin Yu · Global Sourcing Lead; zero sourcing fee for buyers (manufacturer referral commission); direct contracts/payment between buyer and manufacturer.
 
 ## Verification screenshots
 
