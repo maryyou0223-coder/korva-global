@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KORVA — Korean Export Sourcing Desk | K-Beauty, K-Food &amp; K-Outdoor</title>
+<meta name="description" content="KORVA is an independent Korean export sourcing desk based in Daegu, connecting global distributors directly with verified Korean manufacturers. Zero sourcing fee for buyers.">
+<meta name="author" content="Suin Yu">
+<meta name="theme-color" content="#0A1120">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KORVA">
+<meta property="og:title" content="KORVA — Korean Export Sourcing Desk">
+<meta property="og:description" content="Connecting global distributors directly with verified Korean manufacturers.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="KORVA — Korean Export Sourcing Desk">
+<meta name="twitter:description" content="Connecting global distributors directly with verified Korean manufacturers.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>
+  /* Language boot before first paint: URL ?lang=ko wins, then saved choice, default EN */
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var m = location.search.match(/[?&]lang=(en|ko)/);
+      var saved = null;
+      try { saved = localStorage.getItem('korva-lang'); } catch (e) {}
+      var lang = m ? m[1] : (saved === 'ko' ? 'ko' : 'en');
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+    } catch (e) {}
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "KORVA",
+  "description": "Independent Korean export sourcing desk based in Daegu, South Korea.",
+  "founder": { "@type": "Person", "name": "Suin Yu" },
+  "email": "suinyu.korva@gmail.com",
+  "telephone": "+82-10-5234-5513",
+  "address": { "@type": "PostalAddress", "addressLocality": "Daegu", "addressCountry": "KR" }
+}
+</script>
+<style>
+/* ==========================================================================
+   KORVA — single-page site (EN / KO)
+   Palette: deep navy #0A1120 / #0F172A · white · off-white #F8FAFC ·
+            slate #475569 · champagne gold #C5A059
+   ========================================================================== */
+:root{
+  --navy-950:#0A1120;
+  --navy-900:#0F172A;
+  --navy-800:#16233d;
+  --white:#FFFFFF;
+  --off:#F8FAFC;
+  --slate:#475569;
+  --slate-soft:#64748B;
+  --gold:#C5A059;
+  --gold-light:#D8BC7E;
+  --gold-deep:#8A6B32;
+  --line:rgba(15,23,42,.10);
+  --line-dark:rgba(255,255,255,.10);
+  --font-display:"Plus Jakarta Sans","Pretendard Variable",Pretendard,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-body:"Inter","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --header-h:72px;
+  --container:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 28px);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font-body);font-size:16px;line-height:1.7;color:var(--navy-900);background:var(--white);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,ul,ol,dl,dd,dt,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img,svg{display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+::selection{background:var(--gold);color:var(--navy-950)}
+
+/* ---------- Language visibility ---------- */
+html[data-lang="en"] .l-ko{display:none !important}
+html[data-lang="ko"] .l-en{display:none !important}
+html[data-lang="ko"] body{word-break:keep-all;letter-spacing:-.01em}
+.nb{white-space:nowrap}
+html[data-lang="ko"] .eyebrow,
+html[data-lang="ko"] .sec-label,
+html[data-lang="ko"] .profile-label,
+html[data-lang="ko"] .profile-list dt,
+html[data-lang="ko"] .why-kicker,
+html[data-lang="ko"] .contact-kicker,
+html[data-lang="ko"] .c-label,
+html[data-lang="ko"] .field label,
+html[data-lang="ko"] .strip-inner,
+html[data-lang="ko"] .nav a,
+html[data-lang="ko"] .footer-nav a,
+html[data-lang="ko"] .contact-langs,
+html[data-lang="ko"] .brand-sub{letter-spacing:.08em}
+html[data-lang="ko"] .strip-inner{font-size:12px}
+
+.skip-link{position:absolute;left:16px;top:-60px;z-index:200;background:var(--gold);color:var(--navy-950);font-weight:700;font-size:13.5px;padding:10px 16px;text-decoration:none;border-radius:2px;transition:top .2s}
+.skip-link:focus{top:12px}
+
+.container{width:min(100% - 2.6rem,var(--container));margin-inline:auto}
+
+/* ---------- Header ---------- */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--header-h);background:rgba(10,17,32,.84);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.08)}
+.header-inner{height:100%;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;margin-right:auto;flex:none}
+.brand-mark{width:38px;height:38px;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-name{font-family:var(--font-display);font-weight:800;font-size:18.5px;letter-spacing:.27em;display:inline-block}
+.brand-sub{font-family:var(--font-display);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);margin-top:5px;font-weight:600;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{position:relative;text-decoration:none;font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(226,232,240,.72);padding:7px 0;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav a:hover{color:#fff}
+.nav a:hover::after{transform:scaleX(1)}
+.header-right{display:flex;align-items:center;gap:12px;flex:none}
+.lang-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.18);border-radius:999px}
+.lang-switch button{border:0;background:none;color:rgba(255,255,255,.62);font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.08em;line-height:1;padding:6px 12px;border-radius:999px;transition:background .2s,color .2s}
+.lang-switch button:hover{color:#fff}
+.lang-switch button.active{background:var(--gold);color:var(--navy-950)}
+.nav-toggle{display:none;width:40px;height:40px;border:1px solid rgba(255,255,255,.2);border-radius:2px;background:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.nav-toggle span{display:block;width:16px;height:1.5px;background:#fff;transition:transform .22s,opacity .22s}
+body.nav-open .nav-toggle span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+body.nav-open .nav-toggle span:nth-child(2){opacity:0}
+body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--navy-950);color:#fff;padding-top:calc(var(--header-h) + clamp(54px,7vw,102px))}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(900px 560px at 84% 12%,rgba(197,160,89,.17),transparent 62%),
+  radial-gradient(760px 520px at 6% 96%,rgba(37,64,120,.42),transparent 66%),
+  linear-gradient(180deg,#0A1120 0%,#0C1526 58%,#0F172A 100%)}
+.hero-bg::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:84px 84px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 72% at 62% 28%,#000 18%,transparent 78%);
+          mask-image:radial-gradient(ellipse 80% 72% at 62% 28%,#000 18%,transparent 78%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:clamp(40px,5vw,78px);align-items:center;padding-bottom:clamp(56px,7vw,92px)}
+.eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:26px}
+.eyebrow-line{width:34px;height:1px;background:var(--gold);flex:none}
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.35rem,4.5vw,3.85rem);line-height:1.1;letter-spacing:-.035em;margin-bottom:26px;text-wrap:balance}
+html[data-lang="ko"] .hero h1{font-size:clamp(2.05rem,3.8vw,3.3rem);line-height:1.24;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--gold-light)}
+.lede{max-width:590px;font-size:clamp(1rem,1.1vw,1.09rem);line-height:1.8;color:rgba(226,232,240,.78);margin-bottom:38px}
+html[data-lang="ko"] .lede{line-height:1.85}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border:1px solid transparent;border-radius:2px;font-family:var(--font-display);font-size:14.5px;font-weight:700;letter-spacing:.01em;line-height:1.2;text-decoration:none;transition:background .25s,border-color .25s,color .25s}
+.btn-arrow{display:inline-block;transition:transform .25s}
+.btn:hover .btn-arrow{transform:translateX(4px)}
+.btn-primary{background:var(--gold);color:var(--navy-950)}
+.btn-primary:hover{background:var(--gold-light)}
+.btn-ghost{border-color:rgba(255,255,255,.24);color:#fff}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-light)}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:12.5px;letter-spacing:.02em;color:rgba(226,232,240,.64)}
+.hero-points li{position:relative;padding-left:16px}
+.hero-points li::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;background:var(--gold);transform:translateY(-50%) rotate(45deg)}
+
+.profile-card{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-top:2px solid var(--gold);border-radius:2px;padding:30px 32px 22px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 44px 90px -44px rgba(0,0,0,.75)}
+.profile-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:4px}
+.profile-label{font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light)}
+.profile-icon{width:18px;height:18px;color:rgba(255,255,255,.4)}
+.profile-list>div{display:grid;grid-template-columns:86px 1fr;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.profile-list>div:last-child{border-bottom:0;padding-bottom:6px}
+.profile-list dt{font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(226,232,240,.45)}
+.profile-list dd{font-size:14px;line-height:1.55;font-weight:500;color:#E9EEF6}
+.profile-list dd.fee{color:var(--gold-light);font-weight:600}
+
+.hero-strip{position:relative;border-top:1px solid rgba(255,255,255,.1);background:rgba(10,17,32,.55)}
+.strip-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 26px;padding:21px 0;font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(226,232,240,.58)}
+.strip-item{display:flex;align-items:center;gap:13px}
+.strip-item::before{content:"";width:5px;height:5px;background:var(--gold);transform:rotate(45deg);flex:none}
+
+/* ---------- Sections ---------- */
+.section{position:relative;padding:clamp(76px,9vw,122px) 0}
+.section-alt{background:var(--off);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-dark{background:var(--navy-950);color:#fff;overflow:hidden}
+.section-dark::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(700px 420px at 88% 0%,rgba(197,160,89,.12),transparent 62%),
+  radial-gradient(700px 500px at 0% 100%,rgba(37,64,120,.32),transparent 66%)}
+.section-dark>.container{position:relative}
+
+.sec-head{margin-bottom:clamp(40px,5vw,64px)}
+.sec-label{display:flex;align-items:center;gap:13px;font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:22px}
+.sec-num{color:var(--gold-deep)}
+.sec-rule{width:38px;height:1px;background:rgba(138,107,50,.55);flex:none}
+.section-dark .sec-label{color:var(--gold-light)}
+.section-dark .sec-rule{background:rgba(197,160,89,.6)}
+.sec-head-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px 56px;align-items:end}
+.sec-head h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.9rem,3.05vw,2.75rem);line-height:1.16;letter-spacing:-.03em;text-wrap:balance}
+html[data-lang="ko"] .sec-head h2{line-height:1.28;letter-spacing:-.025em}
+.sec-sub{justify-self:end;max-width:440px;font-size:15.5px;line-height:1.78;color:var(--slate)}
+.section-dark .sec-sub{color:rgba(226,232,240,.7)}
+
+/* ---------- 01 Pillars ---------- */
+.pillar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pillar{position:relative;overflow:hidden;background:#fff;border:1px solid rgba(15,23,42,.09);border-radius:3px;padding:36px 32px 34px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.pillar::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),rgba(197,160,89,0));transform:scaleX(.32);transform-origin:left;transition:transform .4s}
+.pillar:hover{transform:translateY(-4px);border-color:rgba(197,160,89,.5);box-shadow:0 24px 48px -28px rgba(15,23,42,.28)}
+.pillar:hover::before{transform:scaleX(1)}
+.pillar-index{position:absolute;top:28px;right:30px;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.1em;color:rgba(15,23,42,.22)}
+.pillar-icon{width:46px;height:46px;display:grid;place-items:center;margin-bottom:26px;color:var(--gold-deep);background:rgba(197,160,89,.1);border:1px solid rgba(197,160,89,.34);border-radius:2px}
+.pillar-icon svg{width:24px;height:24px}
+.pillar h3{font-family:var(--font-display);font-size:1.22rem;font-weight:700;line-height:1.32;letter-spacing:-.02em;margin-bottom:14px}
+.pillar p{font-size:15px;line-height:1.78;color:var(--slate)}
+
+/* ---------- 02 Verticals ---------- */
+.vertical-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.vertical{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(15,23,42,.09);border-radius:3px;padding:34px 30px 30px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.vertical:hover{transform:translateY(-4px);border-color:rgba(197,160,89,.5);box-shadow:0 24px 48px -28px rgba(15,23,42,.28)}
+.v-icon{width:54px;height:54px;display:grid;place-items:center;margin-bottom:26px;background:var(--navy-900);color:var(--gold-light);border-radius:2px}
+.v-icon svg{width:26px;height:26px}
+.vertical h3{font-family:var(--font-display);font-size:1.32rem;font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-bottom:12px}
+.vertical p{font-size:15px;line-height:1.76;color:var(--slate);margin-bottom:24px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tags li{font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--navy-900);background:var(--off);border:1px solid rgba(15,23,42,.1);border-radius:2px;padding:5px 10px;line-height:1.3}
+html[data-lang="ko"] .tags li{letter-spacing:.02em;font-size:11.5px}
+.vertical-note{display:flex;align-items:flex-start;gap:12px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.7;color:var(--slate)}
+.vertical-note svg{width:18px;height:18px;flex:none;margin-top:4px;color:var(--gold-deep)}
+
+/* ---------- 03 Process ---------- */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.steps::before{content:"";position:absolute;top:20px;left:20px;right:20px;height:1px;background:linear-gradient(90deg,rgba(197,160,89,.85),rgba(15,23,42,.14))}
+.step{position:relative}
+.step-num{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;margin-bottom:26px;border-radius:50%;background:#fff;border:1px solid var(--gold);box-shadow:0 0 0 6px #fff;color:var(--gold-deep);font-family:var(--font-display);font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.step h3{font-family:var(--font-display);font-size:1.14rem;font-weight:700;line-height:1.36;letter-spacing:-.02em;margin-bottom:12px}
+.step p{font-size:14.8px;line-height:1.78;color:var(--slate)}
+
+/* ---------- 04 Why KORVA ---------- */
+.why-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.why-card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.12);border-radius:3px;padding:38px 36px 30px}
+.why-card::before{content:"";position:absolute;top:-1px;left:-1px;width:64px;height:2px;background:var(--gold)}
+.why-head{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.why-icon{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(197,160,89,.5);color:var(--gold-light)}
+.why-icon svg{width:20px;height:20px}
+.why-kicker{font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(226,232,240,.5);margin-bottom:5px}
+.why-card h3{font-family:var(--font-display);font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.check-list li{display:flex;gap:14px;padding:17px 0;border-top:1px solid rgba(255,255,255,.1);font-size:15px;line-height:1.72;color:rgba(226,232,240,.87)}
+.check-list li:first-child{border-top:0;padding-top:6px}
+.check{flex:none;width:20px;height:20px;margin-top:5px;color:var(--gold-light)}
+html[data-lang="ko"] .check-list li{font-size:14.8px;line-height:1.8}
+
+/* ---------- 05 Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:28px;align-items:stretch}
+.contact-card{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:42px 38px 34px;border-radius:3px;background:linear-gradient(165deg,#101A30,#0A1120);color:#fff}
+.contact-card::before{content:"";position:absolute;right:-90px;top:-90px;width:290px;height:290px;border-radius:50%;background:radial-gradient(circle,rgba(197,160,89,.24),transparent 66%);pointer-events:none}
+.contact-kicker{position:relative;font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);margin-bottom:30px}
+.contact-name{position:relative;font-family:var(--font-display);font-size:2rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.contact-role{position:relative;margin-top:6px;margin-bottom:30px;font-size:14px;color:rgba(226,232,240,.62)}
+.contact-list{position:relative}
+.contact-list li{display:flex;flex-direction:column;gap:5px;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+.c-label{font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(226,232,240,.45)}
+.c-val{font-size:15.5px;font-weight:500;letter-spacing:.01em;color:#F1F5F9}
+.c-val a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(197,160,89,.55);padding-bottom:2px;transition:color .2s,border-color .2s;word-break:break-word}
+.c-val a:hover{color:var(--gold-light);border-color:var(--gold-light)}
+.contact-langs{margin-top:auto;padding-top:26px;font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(226,232,240,.45)}
+
+.contact-form{display:flex;flex-direction:column;gap:22px;background:#fff;border:1px solid rgba(15,23,42,.1);border-radius:3px;padding:40px 38px 32px;box-shadow:0 30px 60px -48px rgba(15,23,42,.45)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{display:flex;flex-direction:column}
+.field label{font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
+.field label abbr{text-decoration:none;color:var(--gold-deep)}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:15px;color:var(--navy-900);background:#fff;border:1px solid #CBD5E1;border-radius:2px;padding:12px 14px;min-height:48px;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:132px;line-height:1.65;resize:vertical}
+.field select{-webkit-appearance:none;appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23475569' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.field input::placeholder,.field textarea::placeholder{color:#94A3B8}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,160,89,.22)}
+.btn-submit{align-self:flex-start;border:0;background:var(--navy-950);color:#fff;padding:16px 28px}
+.btn-submit:hover{background:var(--gold);color:var(--navy-950)}
+.form-note{font-size:12.5px;line-height:1.7;color:var(--slate);margin-top:-8px}
+.form-note strong{color:var(--navy-900);font-weight:600}
+.form-status{font-size:13.5px;font-weight:500;line-height:1.6;color:#14532d}
+.form-status:empty{display:none}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--navy-950);color:rgba(226,232,240,.6);padding:54px 0 40px}
+.footer-top{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.09)}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:#fff;text-decoration:none}
+.footer-brand svg{width:30px;height:30px}
+.footer-brand .brand-name{font-size:15.5px}
+.footer-nav{display:flex;flex-wrap:wrap;gap:22px}
+.footer-nav a{font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:rgba(226,232,240,.55);transition:color .2s}
+.footer-nav a:hover{color:var(--gold-light)}
+.footer-bottom{display:flex;flex-direction:column;gap:10px;padding-top:26px}
+.footer-copy{font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.04em;color:rgba(226,232,240,.8)}
+.footer-legal{max-width:820px;font-size:12.5px;line-height:1.75;color:rgba(226,232,240,.5)}
+
+/* ---------- Reveal on scroll ---------- */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.pillar-grid>.reveal:nth-child(2),.vertical-grid>.reveal:nth-child(2),.steps>.reveal:nth-child(2){transition-delay:.08s}
+.pillar-grid>.reveal:nth-child(3),.vertical-grid>.reveal:nth-child(3),.steps>.reveal:nth-child(3){transition-delay:.16s}
+.steps>.reveal:nth-child(4){transition-delay:.24s}
+.why-grid>.reveal:nth-child(2){transition-delay:.1s}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr}
+  .profile-card{max-width:620px}
+  .contact-grid{grid-template-columns:1fr}
+  .contact-card{padding-bottom:32px}
+}
+@media (max-width:980px){
+  .nav{position:fixed;top:var(--header-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:6px 22px 18px;background:var(--navy-950);border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 28px 48px -24px rgba(0,0,0,.6);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .22s,transform .22s}
+  body.nav-open .nav{opacity:1;transform:none;pointer-events:auto}
+  .nav a{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:12.5px}
+  .nav a:last-child{border-bottom:0}
+  .nav a::after{display:none}
+  .nav-toggle{display:flex}
+}
+@media (max-width:900px){
+  .pillar-grid,.vertical-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .sec-head-grid{grid-template-columns:1fr;gap:16px}
+  .sec-sub{justify-self:start;max-width:620px}
+  .steps{grid-template-columns:1fr;gap:0}
+  .steps::before{display:none}
+  .step{display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding:24px 0;border-top:1px solid var(--line)}
+  .step:last-child{border-bottom:1px solid var(--line)}
+  .step-num{grid-row:span 2;align-self:start;width:38px;height:38px;margin-bottom:0;box-shadow:none}
+  .step h3{grid-column:2;padding-top:5px;margin-bottom:8px}
+  .step p{grid-column:2}
+}
+@media (max-width:640px){
+  :root{--header-h:64px}
+  .container{width:min(100% - 2rem,var(--container))}
+  .brand-mark{width:34px;height:34px}
+  .brand-name{font-size:16.5px}
+  .brand-sub{display:none}
+  .form-row{grid-template-columns:1fr}
+  .contact-form{padding:30px 22px 26px}
+  .contact-card{padding:34px 26px 28px}
+  .pillar,.vertical{padding:30px 24px 28px}
+  .why-card{padding:30px 24px 24px}
+  .strip-inner{justify-content:flex-start;gap:10px 22px}
+  .profile-card{padding:26px 22px 16px}
+  .profile-list>div{grid-template-columns:78px 1fr;gap:12px}
+  .btn{padding:14px 22px;font-size:14px}
+}
+@media (max-width:380px){
+  .lang-switch button{padding:6px 10px}
+  .header-inner{gap:14px}
+  .brand{gap:8px}
+  .brand-name{font-size:15px;letter-spacing:.2em}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main"><span class="l-en">Skip to content</span><span class="l-ko">본문으로 건너뛰기</span></a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="KORVA — top">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" stroke="#C5A059" stroke-width="1.5"/>
+        <path d="M14.5 13.5v21h5.2v-21h-5.2Z" fill="#FFFFFF"/>
+        <path d="M19.7 24 29.6 13.5H36L25.1 24 36 34.5h-6.4L19.7 24Z" fill="#FFFFFF"/>
+        <circle cx="39.56" cy="8.44" r="2.9" fill="#D8BC7E" stroke="#0A1120" stroke-width="1.8"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">KORVA</span>
+        <span class="brand-sub"><span class="l-en">Global Sourcing</span><span class="l-ko">글로벌 소싱</span></span>
+      </span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="#pillars"><span class="l-en">Pillars</span><span class="l-ko">원칙</span></a>
+      <a href="#verticals"><span class="l-en">Verticals</span><span class="l-ko">품목</span></a>
+      <a href="#process"><span class="l-en">Process</span><span class="l-ko">절차</span></a>
+      <a href="#why"><span class="l-en">Why KORVA</span><span class="l-ko">왜 KORVA</span></a>
+      <a href="#contact"><span class="l-en">Contact</span><span class="l-ko">문의</span></a>
+    </nav>
+
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language / 언어">
+        <button type="button" data-set-lang="en" class="active" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span class="l-en">Independent Korean Export Sourcing Desk · Daegu</span>
+        <span class="l-ko">독립 한국 수출 소싱 데스크 · 대구</span>
+      </p>
+      <h1 id="hero-title">
+        <span class="l-en">Connecting Global Distributors <em>Directly</em> with Verified Korean Manufacturers.</span>
+        <span class="l-ko">해외 유통사와 검증된 한국 제조사를 <em>직접</em> 연결합니다.</span>
+      </h1>
+      <p class="lede l-en">KORVA is an independent export sourcing desk based in Daegu, South Korea. Led by Suin Yu, we find the right Korean manufacturer for your brief, introduce you directly, and let you contract, pay, and ship on your own terms.</p>
+      <p class="lede l-ko">KORVA는 대한민국 대구에 자리한 독립 수출 소싱 데스크입니다. 유수인(Suin Yu)이 이끌며, 요청하신 조건에 맞는 한국 제조사를 찾아 직접 소개합니다. 계약과 결제, 선적은 바이어가 직접 진행합니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact" data-role="buyer">
+          <span class="l-en">Request Sourcing</span><span class="l-ko">소싱 문의하기</span><span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="btn btn-ghost" href="#contact" data-role="manufacturer">
+          <span class="l-en">For Manufacturers</span><span class="l-ko">제조사 문의</span><span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <ul class="hero-points">
+        <li><span class="l-en">Zero sourcing fee for buyers</span><span class="l-ko">바이어 소싱 수수료 0원</span></li>
+        <li><span class="l-en">Direct factory contracts</span><span class="l-ko">공장 직계약</span></li>
+        <li><span class="l-en">English &middot; 한국어</span><span class="l-ko">한국어 &middot; English</span></li>
+      </ul>
+    </div>
+
+    <aside class="profile-card" aria-label="Desk profile">
+      <div class="profile-top">
+        <span class="profile-label"><span class="l-en">Desk Profile</span><span class="l-ko">데스크 개요</span></span>
+        <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/>
+        </svg>
+      </div>
+      <dl class="profile-list">
+        <div>
+          <dt><span class="l-en">Desk</span><span class="l-ko">데스크</span></dt>
+          <dd><span class="l-en">Independent Korean export sourcing desk</span><span class="l-ko">독립 한국 수출 소싱 데스크</span></dd>
+        </div>
+        <div>
+          <dt><span class="l-en">Founder</span><span class="l-ko">설립자</span></dt>
+          <dd><span class="l-en">Suin Yu &middot; Global Sourcing Lead</span><span class="l-ko">유수인 &middot; 글로벌 소싱 리드</span></dd>
+        </div>
+        <div>
+          <dt><span class="l-en">Location</span><span class="l-ko">소재지</span></dt>
+          <dd><span class="l-en">Daegu, South Korea</span><span class="l-ko">대한민국 대구</span></dd>
+        </div>
+        <div>
+          <dt><span class="l-en">Focus</span><span class="l-ko">취급 품목</span></dt>
+          <dd><span class="l-en"><span class="nb">K-Beauty &amp; Derma</span> &middot; <span class="nb">K-Food &amp; Snacks</span> &middot; <span class="nb">K-Outdoor &amp; Lifestyle</span></span><span class="l-ko"><span class="nb">K-뷰티·더마</span> &middot; <span class="nb">K-푸드·스낵</span> &middot; <span class="nb">K-아웃도어·라이프스타일</span></span></dd>
+        </div>
+        <div>
+          <dt><span class="l-en">Buyer fee</span><span class="l-ko">바이어 수수료</span></dt>
+          <dd class="fee"><span class="l-en">Zero &mdash; funded by manufacturer commission</span><span class="l-ko">0원 &mdash; 제조사 커미션으로 운영</span></dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+
+  <div class="hero-strip">
+    <div class="container strip-inner l-en" aria-hidden="true">
+      <span class="strip-item">K-Beauty &amp; Derma</span>
+      <span class="strip-item">K-Food &amp; Snacks</span>
+      <span class="strip-item">K-Outdoor &amp; Lifestyle</span>
+    </div>
+    <div class="container strip-inner l-ko" aria-hidden="true">
+      <span class="strip-item">K-뷰티 · 더마</span>
+      <span class="strip-item">K-푸드 · 스낵</span>
+      <span class="strip-item">K-아웃도어 · 라이프스타일</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 01 CORE PILLARS ============================== -->
+<section class="section pillars" id="pillars" aria-labelledby="pillars-title">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="sec-label"><span class="sec-num">01</span><span class="sec-rule" aria-hidden="true"></span><span class="l-en">Core Pillars</span><span class="l-ko">핵심 원칙</span></p>
+      <div class="sec-head-grid">
+        <h2 id="pillars-title"><span class="l-en">A sourcing desk built on three simple principles.</span><span class="l-ko">세 가지 원칙 위에 세운 소싱 데스크.</span></h2>
+        <p class="sec-sub"><span class="l-en">No hidden margins, no middleman holding your money, and no language barrier between you and the factory.</span><span class="l-ko">숨은 마진도, 대금을 대신 쥐는 중간상도, 공장과 바이어 사이의 언어 장벽도 없습니다.</span></p>
+      </div>
+    </header>
+
+    <div class="pillar-grid">
+      <article class="pillar reveal">
+        <span class="pillar-index" aria-hidden="true">01</span>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.25"/><path d="M21 3 3 21"/>
+          </svg>
+        </div>
+        <h3><span class="l-en">Zero Sourcing Fee for Buyers</span><span class="l-ko">바이어 소싱 수수료 0원</span></h3>
+        <p><span class="l-en">Working with KORVA costs the buyer nothing. Our fee is a referral commission paid by the manufacturer, agreed in advance before any introduction is made.</span><span class="l-ko">바이어가 KORVA를 이용하는 비용은 없습니다. 수수료는 제조사가 지급하는 추천 커미션으로 충당하며, 소개 전에 미리 합의합니다.</span></p>
+      </article>
+
+      <article class="pillar reveal">
+        <span class="pillar-index" aria-hidden="true">02</span>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 16.5h4.5"/>
+          </svg>
+        </div>
+        <h3><span class="l-en">Direct Factory Contracts &amp; Payment</span><span class="l-ko">공장 직계약·직접 결제</span></h3>
+        <p><span class="l-en">KORVA never holds your funds and never stands between you and the manufacturer. Contracts, payments, customs, and shipping are executed directly between buyer and manufacturer.</span><span class="l-ko">KORVA는 바이어의 대금을 보관하지 않으며, 바이어와 제조사 사이에 끼어들지 않습니다. 계약, 결제, 통관, 선적은 바이어와 제조사가 직접 진행합니다.</span></p>
+      </article>
+
+      <article class="pillar reveal">
+        <span class="pillar-index" aria-hidden="true">03</span>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 2.6V13H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.4L15.5 18H11a2 2 0 0 1-2-2v-1"/>
+          </svg>
+        </div>
+        <h3><span class="l-en">Bilingual Sourcing &amp; Communication</span><span class="l-ko">한영 이중언어 소싱·커뮤니케이션</span></h3>
+        <p><span class="l-en">From specification sheets and samples to quotations, labels, and follow-ups, we run the conversation in both Korean and English so nothing is lost between your team and the factory.</span><span class="l-ko">제품 사양서와 샘플부터 견적, 라벨, 후속 응대까지 한국어와 영어로 함께 진행합니다. 본사 팀과 공장 사이에서 놓치는 내용이 없게 합니다.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 02 PRODUCT VERTICALS ============================== -->
+<section class="section section-alt verticals" id="verticals" aria-labelledby="verticals-title">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="sec-label"><span class="sec-num">02</span><span class="sec-rule" aria-hidden="true"></span><span class="l-en">Product Verticals</span><span class="l-ko">취급 품목</span></p>
+      <div class="sec-head-grid">
+        <h2 id="verticals-title"><span class="l-en">Three categories. One trusted desk in Korea.</span><span class="l-ko">세 가지 품목군, 하나의 신뢰할 수 있는 데스크.</span></h2>
+        <p class="sec-sub"><span class="l-en">We focus on where Korean manufacturers are genuinely competitive &mdash; and we tell you plainly when they are not.</span><span class="l-ko">한국 제조사가 실제로 경쟁력이 있는 품목에 집중하되, 그렇지 않을 때는 솔직하게 말씀드립니다.</span></p>
+      </div>
+    </header>
+
+    <div class="vertical-grid">
+      <article class="vertical reveal">
+        <div class="v-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="8" y="9" width="8" height="12" rx="1.8"/><path d="M10 9V6h4v3"/><path d="M10.5 5.5V3h3v2.5"/><path d="M10.5 13.5h3"/>
+          </svg>
+        </div>
+        <h3><span class="l-en">K-Beauty &amp; Derma</span><span class="l-ko">K-뷰티·더마</span></h3>
+        <p><span class="l-en">Skincare, derma cosmetics, baby care, and color cosmetics from Korean manufacturers.</span><span class="l-ko">한국 제조사의 스킨케어, 더마 화장품, 베이비 케어, 색조 화장품.</span></p>
+        <ul class="tags">
+          <li><span class="l-en">Skincare</span><span class="l-ko">스킨케어</span></li>
+          <li><span class="l-en">Derma</span><span class="l-ko">더마</span></li>
+          <li><span class="l-en">Baby care</span><span class="l-ko">베이비 케어</span></li>
+          <li><span class="l-en">Color cosmetics</span><span class="l-ko">색조 화장품</span></li>
+        </ul>
+      </article>
+
+      <article class="vertical reveal">
+        <div class="v-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 7.5c-.6-.8-.6-1.5 0-2.4M13 7.5c-.6-.8-.6-1.5 0-2.4M20.5 16.5c0 1.7-1.2 2.5-2.5 2.5"/>
+          </svg>
+        </div>
+        <h3><span class="l-en">K-Food &amp; Snacks</span><span class="l-ko">K-푸드·스낵</span></h3>
+        <p><span class="l-en">Seaweed, snacks, home meal replacements (HMR), beverages, and frozen foods.</span><span class="l-ko">김, 스낵, 가정간편식(HMR), 음료, 냉동식품.</span></p>
+        <ul class="tags">
+          <li><span class="l-en">Seaweed</span><span class="l-ko">김</span></li>
+          <li><span class="l-en">Snacks</span><span class="l-ko">스낵</span></li>
+          <li><span class="l-en">HMR</span><span class="l-ko">가정간편식</span></li>
+          <li><span class="l-en">Beverages</span><span class="l-ko">음료</span></li>
+          <li><span class="l-en">Frozen food</span><span class="l-ko">냉동식품</span></li>
+        </ul>
+      </article>
+
+      <article class="vertical reveal">
+        <div class="v-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4 3 20h18L12 4Z"/><path d="M12 4v16"/><path d="M8.2 20 12 13.5 15.8 20"/>
+          </svg>
+        </div>
+        <h3><span class="l-en">K-Outdoor &amp; Lifestyle</span><span class="l-ko">K-아웃도어·라이프스타일</span></h3>
+        <p><span class="l-en">Flameless cookware, camping gear, and practical everyday household goods.</span><span class="l-ko">무화염 조리기구, 캠핑 장비, 실용적인 생활용품.</span></p>
+        <ul class="tags">
+          <li><span class="l-en">Flameless cookware</span><span class="l-ko">무화염 조리기구</span></li>
+          <li><span class="l-en">Camping gear</span><span class="l-ko">캠핑 장비</span></li>
+          <li><span class="l-en">Daily goods</span><span class="l-ko">생활용품</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="vertical-note reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <span class="l-en">Looking for something outside these three categories? If it is made in Korea, send us the details &mdash; we will tell you honestly whether we can source it.</span>
+      <span class="l-ko">이 세 가지 외의 품목을 찾으시나요? 한국에서 만드는 제품이라면 무엇이든 알려 주십시오. 소싱 가능 여부를 솔직하게 답해 드립니다.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============================== 03 HOW IT WORKS ============================== -->
+<section class="section process" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="sec-label"><span class="sec-num">03</span><span class="sec-rule" aria-hidden="true"></span><span class="l-en">How It Works</span><span class="l-ko">진행 절차</span></p>
+      <div class="sec-head-grid">
+        <h2 id="process-title"><span class="l-en">From first inquiry to direct shipment &mdash; four clear steps.</span><span class="l-ko">첫 문의부터 직접 선적까지, 네 단계.</span></h2>
+        <p class="sec-sub"><span class="l-en">No guesswork, no silent markups, no chasing through layers of agents.</span><span class="l-ko">추측도, 숨은 마진도, 여러 단계의 에이전트를 쫓아다닐 일도 없습니다.</span></p>
+      </div>
+    </header>
+
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">01</span>
+        <h3><span class="l-en">Inquiry &amp; Requirements</span><span class="l-ko">문의·요구사항 접수</span></h3>
+        <p><span class="l-en">Tell us the product, target price, quantity, and destination market. We reply with an honest view of feasibility and the information we still need.</span><span class="l-ko">제품, 목표 단가, 수량, 수출 대상국을 알려 주십시오. 실행 가능성과 추가로 필요한 정보를 솔직하게 회신합니다.</span></p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">02</span>
+        <h3><span class="l-en">Vetted Manufacturer Shortlist</span><span class="l-ko">검증된 제조사 숏리스트</span></h3>
+        <p><span class="l-en">We match your brief against Korean manufacturers and present a shortlist with the details that matter &mdash; MOQ, certifications, sample terms, and export experience.</span><span class="l-ko">요청 조건에 맞는 한국 제조사를 찾아, MOQ·인증·샘플 조건·수출 경험 등 중요한 정보를 담은 숏리스트를 제시합니다.</span></p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">03</span>
+        <h3><span class="l-en">Direct Introduction <span class="nb">(Non-circumvention)</span></span><span class="l-ko">직접 소개 <span class="nb">(비우회 합의)</span></span></h3>
+        <p><span class="l-en">Once you approve the shortlist, we introduce you directly to the manufacturer. A simple <span class="nb">non-circumvention</span> understanding keeps the introduction fair for every party.</span><span class="l-ko">숏리스트를 승인하시면 제조사와 바이어를 직접 소개합니다. 간단한 비우회<span class="nb">(non-circumvention)</span> 합의로 모든 당사자에게 공정한 거래가 유지됩니다.</span></p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">04</span>
+        <h3><span class="l-en">Direct Contract &amp; Shipment</span><span class="l-ko">직계약·직선적</span></h3>
+        <p><span class="l-en">You contract, pay, and arrange shipment directly with the manufacturer. KORVA stays on call for translation and follow-through whenever you need it.</span><span class="l-ko">계약, 결제, 선적은 바이어와 제조사가 직접 진행합니다. 통역과 후속 응대가 필요할 때 KORVA가 곁에서 돕습니다.</span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================== 04 WHY KORVA ============================== -->
+<section class="section section-dark why" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="sec-label"><span class="sec-num">04</span><span class="sec-rule" aria-hidden="true"></span><span class="l-en">Why KORVA</span><span class="l-ko">왜 KORVA인가</span></p>
+      <div class="sec-head-grid">
+        <h2 id="why-title"><span class="l-en">One desk, two sides &mdash; each treated fairly.</span><span class="l-ko">하나의 데스크, 두 편의 당사자 &mdash; 모두에게 공정하게.</span></h2>
+        <p class="sec-sub"><span class="l-en">KORVA takes no side against the other. Buyers get a clear, direct route into Korea. Manufacturers get export-ready demand without building an export department.</span><span class="l-ko">KORVA는 어느 한쪽 편만 들지 않습니다. 바이어에게는 한국으로 가는 명확하고 직접적인 길을, 제조사에게는 수출 조직 없이도 해외 수요를 만날 기회를 드립니다.</span></p>
+      </div>
+    </header>
+
+    <div class="why-grid">
+      <article class="why-card reveal">
+        <div class="why-head">
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12M12 12 5 16.8M12 12l7 4.8"/></svg>
+          </span>
+          <div>
+            <p class="why-kicker"><span class="l-en">For Global Buyers</span><span class="l-ko">해외 바이어에게</span></p>
+            <h3><span class="l-en">A direct route into Korea.</span><span class="l-ko">한국으로 가는 직접적인 길.</span></h3>
+          </div>
+        </div>
+        <ul class="check-list">
+          <li>
+            <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
+            <span class="l-en">A Korean desk that speaks both your language and the factory&rsquo;s &mdash; without agents stacking fees at every step.</span><span class="l-ko">바이어의 언어와 공장의 언어를 모두 구사하는 현지 데스크 &mdash; 단계마다 수수료를 얹는 에이전트 없이.</span>
+          </li>
+          <li>
+            <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
+            <span class="l-en">Honest feasibility checks before you commit to samples, travel, or certification.</span><span class="l-ko">샘플, 출장, 인증에 비용을 쓰기 전에 실행 가능성을 솔직하게 검토합니다.</span>
+          </li>
+          <li>
+            <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
+            <span class="l-en">Access to Korean manufacturers that do not run their own overseas sales team or answer English enquiries.</span><span class="l-ko">자체 해외영업팀이 없거나 영문 문의를 어려워하는 한국 제조사까지 연결합니다.</span>
+          </li>
+          <li>
+            <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
+            <span class="l-en">You keep full control: direct contract, direct payment, direct relationship.</span><span class="l-ko">계약, 결제, 관계 전부 바이어가 직접 관리합니다.</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="why-card reveal">
+        <div class="why-head">
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l5 3.2V10l5 3.2V6l5 2.6V21"/><path d="M8.5 21v-4h3v4"/></svg>
+          </span>
+          <div>
+            <p class="why-kicker"><span class="l-en">For Korean Manufacturers</span><span class="l-ko">한국 제조사에게</span></p>
+            <h3><span class="l-en">Export demand, without the export department.</span><span class="l-ko">수출 전담팀 없이도, 해외 수요를.</span></h3>
+          </div>
+        </div>
+        <ul class="check-list">
+          <li>
+            <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
+            <span class="l-en">Your products presented to overseas distributors in clear English, with your terms kept intact.</span><span class="l-ko">제품을 해외 유통사에 명확한 영어로 소개하되, 제시 조건은 그대로 유지합니다.</span>
+          </li>
+          <li>
+            <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
+            <span class="l-en">We screen buyer requirements first, so you spend your time on serious enquiries.</span><span class="l-ko">바이어 요건을 미리 검토해, 진지한 문의에만 시간을 쓰게 합니다.</span>
+          </li>
+          <li>
+            <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
+            <span class="l-en">Export opportunities without a trade-show booth, an export department, or an English website.</span><span class="l-ko">전시회 부스도, 수출 전담팀도, 영문 홈페이지도 없이 수출 기회를 만납니다.</span>
+          </li>
+          <li>
+            <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
+            <span class="l-en">You contract and receive payment directly from the buyer &mdash; we never touch your money.</span><span class="l-ko">계약과 대금 수령은 바이어와 직접 합니다. KORVA는 대금에 개입하지 않습니다.</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 05 CONTACT DESK ============================== -->
+<section class="section section-alt contact" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="sec-label"><span class="sec-num">05</span><span class="sec-rule" aria-hidden="true"></span><span class="l-en">Contact Desk</span><span class="l-ko">문의 데스크</span></p>
+      <div class="sec-head-grid">
+        <h2 id="contact-title"><span class="l-en">Tell us what you need sourced &mdash; or what you make.</span><span class="l-ko">무엇을 소싱해야 하는지, 혹은 무엇을 만드는지 알려 주세요.</span></h2>
+        <p class="sec-sub"><span class="l-en">Send a short message with your product, volume, and market. We reply in English or Korean.</span><span class="l-ko">제품, 수량, 시장을 간단히 적어 보내 주십시오. 한국어 또는 영어로 답장합니다.</span></p>
+      </div>
+    </header>
+
+    <div class="contact-grid">
+      <aside class="contact-card reveal">
+        <p class="contact-kicker"><span class="l-en">Contact Desk</span><span class="l-ko">문의 데스크</span></p>
+        <p class="contact-name">Suin Yu</p>
+        <p class="contact-role"><span class="l-en">Global Sourcing Lead</span><span class="l-ko">글로벌 소싱 리드</span></p>
+        <ul class="contact-list">
+          <li>
+            <span class="c-label"><span class="l-en">Location</span><span class="l-ko">소재지</span></span>
+            <span class="c-val"><span class="l-en">Daegu, South Korea</span><span class="l-ko">대한민국 대구</span></span>
+          </li>
+          <li>
+            <span class="c-label"><span class="l-en">Email</span><span class="l-ko">이메일</span></span>
+            <span class="c-val"><a href="mailto:suinyu.korva@gmail.com" data-korva-email>suinyu.korva@gmail.com</a></span>
+          </li>
+          <li>
+            <span class="c-label"><span class="l-en">Phone</span><span class="l-ko">전화</span></span>
+            <span class="c-val"><a href="tel:+821052345513" data-korva-phone>+82-10-5234-5513</a></span>
+          </li>
+        </ul>
+        <p class="contact-langs">English &middot; 한국어</p>
+      </aside>
+
+      <form class="contact-form reveal" id="inquiry-form" method="post" action="mailto:suinyu.korva@gmail.com" enctype="text/plain">
+        <div class="form-row">
+          <div class="field">
+            <label for="f-name"><span class="l-en">Your name <abbr title="required">*</abbr></span><span class="l-ko">이름 <abbr title="필수">*</abbr></span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required data-ph-en="Full name" data-ph-ko="성명">
+          </div>
+          <div class="field">
+            <label for="f-company"><span class="l-en">Company</span><span class="l-ko">회사명</span></label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" data-ph-en="Company or organisation" data-ph-ko="회사 또는 단체명">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="f-country"><span class="l-en">Country <abbr title="required">*</abbr></span><span class="l-ko">국가 <abbr title="필수">*</abbr></span></label>
+            <input id="f-country" name="country" type="text" autocomplete="country-name" required data-ph-en="e.g. United Kingdom" data-ph-ko="예: 대한민국">
+          </div>
+          <div class="field">
+            <label for="f-role"><span class="l-en">I am a&hellip; <abbr title="required">*</abbr></span><span class="l-ko">역할 <abbr title="필수">*</abbr></span></label>
+            <select id="f-role" name="role" required>
+              <option value="buyer" data-en="Buyer / Distributor" data-ko="바이어 · 유통사">Buyer / Distributor</option>
+              <option value="manufacturer" data-en="Manufacturer" data-ko="제조사">Manufacturer</option>
+              <option value="other" data-en="Other" data-ko="기타">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-interest"><span class="l-en">Product interest <abbr title="required">*</abbr></span><span class="l-ko">관심 품목 <abbr title="필수">*</abbr></span></label>
+          <select id="f-interest" name="interest" required>
+            <option value="beauty" data-en="K-Beauty &amp; Derma" data-ko="K-뷰티 · 더마">K-Beauty &amp; Derma</option>
+            <option value="food" data-en="K-Food &amp; Snacks" data-ko="K-푸드 · 스낵">K-Food &amp; Snacks</option>
+            <option value="outdoor" data-en="K-Outdoor &amp; Lifestyle" data-ko="K-아웃도어 · 라이프스타일">K-Outdoor &amp; Lifestyle</option>
+            <option value="other" data-en="Other / multiple" data-ko="기타 · 복수 품목">Other / multiple</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-message"><span class="l-en">Message <abbr title="required">*</abbr></span><span class="l-ko">메시지 <abbr title="필수">*</abbr></span></label>
+          <textarea id="f-message" name="message" rows="5" required data-ph-en="Product, target price, quantity, destination market — anything that helps us understand your enquiry." data-ph-ko="제품, 목표 단가, 수량, 수출 대상국 등 문의를 이해하는 데 도움이 되는 내용을 적어 주세요."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-submit">
+          <span class="l-en">Open Email Draft</span><span class="l-ko">이메일 초안 열기</span><span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <p class="form-note">
+          <span class="l-en">Submitting opens your email app with this enquiry pre-filled and addressed to <strong data-korva-email>suinyu.korva@gmail.com</strong>. Nothing is stored on or sent from this website.</span>
+          <span class="l-ko">제출하면 이메일 앱이 열리며 입력하신 문의가 <strong data-korva-email>suinyu.korva@gmail.com</strong> 앞으로 채워집니다. 이 웹사이트에 저장되거나 전송되는 내용은 없습니다.</span>
+        </p>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="footer-brand" href="#top" aria-label="KORVA — back to top">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" stroke="#C5A059" stroke-width="1.5"/>
+          <path d="M14.5 13.5v21h5.2v-21h-5.2Z" fill="#FFFFFF"/>
+          <path d="M19.7 24 29.6 13.5H36L25.1 24 36 34.5h-6.4L19.7 24Z" fill="#FFFFFF"/>
+          <circle cx="39.56" cy="8.44" r="2.9" fill="#D8BC7E" stroke="#0A1120" stroke-width="1.8"/>
+        </svg>
+        <span class="brand-name">KORVA</span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#pillars"><span class="l-en">Pillars</span><span class="l-ko">원칙</span></a>
+        <a href="#verticals"><span class="l-en">Verticals</span><span class="l-ko">품목</span></a>
+        <a href="#process"><span class="l-en">Process</span><span class="l-ko">절차</span></a>
+        <a href="#why"><span class="l-en">Why KORVA</span><span class="l-ko">왜 KORVA</span></a>
+        <a href="#contact"><span class="l-en">Contact</span><span class="l-ko">문의</span></a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 KORVA &middot; Daegu, South Korea</p>
+      <p class="footer-legal">
+        <span class="l-en">Independent export sourcing agency. All contracts, payments, customs, and shipping are executed directly between buyers and manufacturers.</span>
+        <span class="l-ko">독립 수출 소싱 에이전시. 모든 계약, 결제, 통관, 선적은 바이어와 제조사가 직접 진행합니다.</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================================
+   KORVA CONFIG
+   ----------------------------------------------------------------------------
+   이메일·전화번호를 바꾸려면 아래 세 값만 수정하면 됩니다.
+   (To change the contact details later, edit only this block.)
+   - index.html 안의 모든 이메일/전화 표시와 링크가 이 값으로 자동 동기화됩니다.
+   - 단, <head>의 JSON-LD(email/telephone)와 form action 속성도 함께 바꿔 주세요.
+     (검색: suinyu.korva / +82-10 / +821052345513)
+   ========================================================================== */
+var KORVA_CONFIG = {
+  email: "suinyu.korva@gmail.com",
+  phoneDisplay: "+82-10-5234-5513",
+  phoneTel: "+821052345513"
+};
+
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var CONFIG = KORVA_CONFIG;
+  var TITLES = {
+    en: "KORVA \u2014 Korean Export Sourcing Desk | K-Beauty, K-Food & K-Outdoor",
+    ko: "KORVA \u2014 한국 수출 소싱 데스크 | K-뷰티·K-푸드·K-아웃도어"
+  };
+
+  /* ---------- Sync contact details from CONFIG ---------- */
+  document.querySelectorAll('[data-korva-email]').forEach(function (el) {
+    if (el.tagName === 'A') {
+      el.href = 'mailto:' + CONFIG.email;
+      el.textContent = CONFIG.email;
+    } else {
+      el.textContent = CONFIG.email;
+    }
+  });
+  document.querySelectorAll('[data-korva-phone]').forEach(function (el) {
+    if (el.tagName === 'A') {
+      el.href = 'tel:' + CONFIG.phoneTel.replace(/[^+\d]/g, '');
+      el.textContent = CONFIG.phoneDisplay;
+    } else {
+      el.textContent = CONFIG.phoneDisplay;
+    }
+  });
+  var form = document.getElementById('inquiry-form');
+  if (form) { form.setAttribute('action', 'mailto:' + CONFIG.email); }
+
+  /* ---------- Language switching (EN default / KO toggle) ---------- */
+  var langButtons = document.querySelectorAll('[data-set-lang]');
+
+  function currentLang() {
+    return root.getAttribute('data-lang') === 'ko' ? 'ko' : 'en';
+  }
+
+  function setLang(lang) {
+    lang = (lang === 'ko') ? 'ko' : 'en';
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    try { localStorage.setItem('korva-lang', lang); } catch (e) {}
+
+    langButtons.forEach(function (btn) {
+      var active = btn.getAttribute('data-set-lang') === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('[data-ph-en]').forEach(function (el) {
+      el.setAttribute('placeholder', el.getAttribute('data-ph-' + lang) || '');
+    });
+    document.querySelectorAll('option[data-en]').forEach(function (opt) {
+      opt.textContent = opt.getAttribute('data-' + lang) || opt.textContent;
+    });
+
+    document.title = TITLES[lang];
+
+    var statusEl = document.getElementById('form-status');
+    if (statusEl && statusEl.getAttribute('data-state') === 'sent') {
+      statusEl.textContent = statusMessage(lang);
+    }
+    var navToggle = document.querySelector('.nav-toggle');
+    if (navToggle) {
+      navToggle.setAttribute('aria-label', lang === 'ko' ? '메뉴 열기' : 'Open menu');
+    }
+  }
+
+  langButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setLang(btn.getAttribute('data-set-lang'));
+    });
+  });
+
+  /* Apply initial language (boot script already set the attribute) */
+  setLang(currentLang());
+
+  /* ---------- Mobile navigation ---------- */
+  var navToggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+
+  function closeNav() {
+    document.body.classList.remove('nav-open');
+    if (navToggle) { navToggle.setAttribute('aria-expanded', 'false'); }
+  }
+
+  if (navToggle && nav) {
+    navToggle.addEventListener('click', function () {
+      var open = document.body.classList.toggle('nav-open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', closeNav);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeNav(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (document.body.classList.contains('nav-open') && !nav.contains(e.target) && !navToggle.contains(e.target)) {
+        closeNav();
+      }
+    });
+  }
+
+  /* ---------- Hero CTAs preset the role in the inquiry form ---------- */
+  document.querySelectorAll('[data-role]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var roleSelect = document.getElementById('f-role');
+      if (roleSelect) { roleSelect.value = el.getAttribute('data-role'); }
+    });
+  });
+
+  /* ---------- Inquiry form -> mailto draft ---------- */
+  function statusMessage(lang) {
+    return lang === 'ko'
+      ? '이메일 앱이 열립니다. 열리지 않으면 ' + CONFIG.email + ' 으로 직접 보내 주세요.'
+      : 'Your email app should open now. If it does not, please write to ' + CONFIG.email + ' directly.';
+  }
+
+  function fieldValue(data, key) {
+    var v = data.get(key);
+    return (v == null ? '' : String(v)).trim();
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      var lang = currentLang();
+      var data = new FormData(form);
+      var roleOpt = document.getElementById('f-role').querySelector('option:checked');
+      var intOpt = document.getElementById('f-interest').querySelector('option:checked');
+      var roleLabel = roleOpt ? (roleOpt.getAttribute('data-' + lang) || '') : '';
+      var intLabel = intOpt ? (intOpt.getAttribute('data-' + lang) || '') : '';
+
+      var name = fieldValue(data, 'name');
+      var company = fieldValue(data, 'company');
+      var country = fieldValue(data, 'country');
+      var message = fieldValue(data, 'message');
+
+      var subject, lines;
+      if (lang === 'ko') {
+        subject = 'KORVA 문의 \u2014 ' + intLabel + ' \u2014 ' + (company || name);
+        lines = [
+          '이름: ' + name,
+          '회사: ' + (company || '-'),
+          '국가: ' + country,
+          '역할: ' + roleLabel,
+          '관심 품목: ' + intLabel,
+          '',
+          '메시지:',
+          message
+        ];
+      } else {
+        subject = 'KORVA Inquiry \u2014 ' + intLabel + ' \u2014 ' + (company || name);
+        lines = [
+          'Name: ' + name,
+          'Company: ' + (company || '-'),
+          'Country: ' + country,
+          'Role: ' + roleLabel,
+          'Product interest: ' + intLabel,
+          '',
+          'Message:',
+          message
+        ];
+      }
+
+      var mailto = 'mailto:' + CONFIG.email
+        + '?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(lines.join('\r\n'));
+
+      var statusEl = document.getElementById('form-status');
+      if (statusEl) {
+        statusEl.setAttribute('data-state', 'sent');
+        statusEl.textContent = statusMessage(lang);
+      }
+      window.location.href = mailto;
+    });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
