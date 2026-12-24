@@ -55,7 +55,10 @@ Not deployed (`.gitignore`d); kept locally in `screenshots/`:
 
 | File | What it shows |
 |---|---|
-| `desktop-en-hero.png` … `desktop-en-footer.png` | English page (desktop 1440+) |
-| `desktop-ko-hero.png` … | Korean page (`/ko/`, desktop) |
-| `mobile-en-*.png`, `mobile-ko-*.png` | Mobile 390×844 frames |
-| `desktop-en-form-fallback.png`, `desktop-ko-form-fallback.png` | Form error state with copy buttons + mailto fallback |
+| `desktop-en-hero-1920.png`, `desktop-en-contact-1920.png`, `desktop-en-form-success.png` | English page in a live browser session (1920 wide): hero, contact section, and the inline success message after a real test submission |
+| `desktop-ko-hero-1920.png`, `desktop-ko-contact-1920.png` | Korean page (`/ko/`) in a live browser session (1920 wide) |
+| `desktop-en-hero-1440.png`, `desktop-en-contact-1440.png` | English page at 1440×900 |
+| `desktop-ko-hero-1440.png`, `desktop-ko-contact-1440.png` | Korean page at 1440×900 |
+| `desktop-en-form-fallback.png`, `desktop-ko-form-fallback.png` | Real error state (FormSubmit request blocked): inline error + copy buttons + mailto fallback link |
+| `mobile-en-hero.png` … `mobile-en-contact-bottom.png` | English page at 390×844 (hero, pillars, verticals, process, why, contact top/form/bottom, menu open) |
+| `mobile-ko-hero.png` … `mobile-ko-contact-bottom.png` | Korean page at 390×844 (same sections) |
