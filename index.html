@@ -1,14 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Back-compat: Korean links already sent as /?lang=ko go straight to /ko/ */
+  (function () {
+    if (/[?&]lang=ko(?:&|#|$)/i.test(location.search)) {
+      location.replace('./ko/' + location.hash);
+    }
+  })();
+</script>
 <title>KORVA — Global Trade &amp; Sourcing | K-Beauty, K-Food &amp; K-Outdoor</title>
 <meta name="description" content="KORVA is a South Korea-based export sourcing desk connecting global distributors directly with verified Korean manufacturers. Zero sourcing fee for buyers.">
 <meta name="author" content="KORVA">
 <meta name="theme-color" content="#0A1120">
+<meta name="referrer" content="origin">
+<link rel="canonical" href="https://maryyou0223-coder.github.io/korva-global/">
+<link rel="alternate" hreflang="en" href="https://maryyou0223-coder.github.io/korva-global/">
+<link rel="alternate" hreflang="ko" href="https://maryyou0223-coder.github.io/korva-global/ko/">
+<link rel="alternate" hreflang="x-default" href="https://maryyou0223-coder.github.io/korva-global/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KORVA">
+<meta property="og:url" content="https://maryyou0223-coder.github.io/korva-global/">
 <meta property="og:title" content="KORVA — Global Trade &amp; Sourcing">
 <meta property="og:description" content="Connecting global distributors directly with verified Korean manufacturers.">
 <meta property="og:locale" content="en_US">
@@ -21,25 +35,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script>
-  /* Language boot before first paint: URL ?lang=ko wins, then saved choice, default EN */
-  (function () {
-    document.documentElement.classList.add('js');
-    try {
-      var m = location.search.match(/[?&]lang=(en|ko)/);
-      var saved = null;
-      try { saved = localStorage.getItem('korva-lang'); } catch (e) {}
-      var lang = m ? m[1] : (saved === 'ko' ? 'ko' : 'en');
-      document.documentElement.setAttribute('data-lang', lang);
-      document.documentElement.setAttribute('lang', lang);
-    } catch (e) {}
-  })();
-</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "KORVA",
+  "url": "https://maryyou0223-coder.github.io/korva-global/",
   "description": "South Korea-based export sourcing desk connecting global distributors with verified Korean manufacturers.",
   "email": "korva.trade@outlook.com",
   "telephone": "+82-10-5234-5513",
@@ -89,25 +90,10 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 ::selection{background:var(--gold);color:var(--navy-950)}
 
-/* ---------- Language visibility ---------- */
-html[data-lang="en"] .l-ko{display:none !important}
-html[data-lang="ko"] .l-en{display:none !important}
-html[data-lang="ko"] body{word-break:keep-all;letter-spacing:-.01em}
+/* ---------- Shared helpers ---------- */
 .nb{white-space:nowrap}
-html[data-lang="ko"] .eyebrow,
-html[data-lang="ko"] .sec-label,
-html[data-lang="ko"] .profile-label,
-html[data-lang="ko"] .profile-list dt,
-html[data-lang="ko"] .why-kicker,
-html[data-lang="ko"] .contact-kicker,
-html[data-lang="ko"] .c-label,
-html[data-lang="ko"] .field label,
-html[data-lang="ko"] .strip-inner,
-html[data-lang="ko"] .nav a,
-html[data-lang="ko"] .footer-nav a,
-html[data-lang="ko"] .contact-langs,
-html[data-lang="ko"] .brand-sub{letter-spacing:.08em}
-html[data-lang="ko"] .strip-inner{font-size:12px}
+
+
 
 .skip-link{position:absolute;left:16px;top:-60px;z-index:200;background:var(--gold);color:var(--navy-950);font-weight:700;font-size:13.5px;padding:10px 16px;text-decoration:none;border-radius:2px;transition:top .2s}
 .skip-link:focus{top:12px}
@@ -129,9 +115,10 @@ html[data-lang="ko"] .strip-inner{font-size:12px}
 .nav a:hover::after{transform:scaleX(1)}
 .header-right{display:flex;align-items:center;gap:12px;flex:none}
 .lang-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.18);border-radius:999px}
-.lang-switch button{border:0;background:none;color:rgba(255,255,255,.62);font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.08em;line-height:1;padding:6px 12px;border-radius:999px;transition:background .2s,color .2s}
-.lang-switch button:hover{color:#fff}
-.lang-switch button.active{background:var(--gold);color:var(--navy-950)}
+.lang-switch a,.lang-switch span{border:0;background:none;color:rgba(255,255,255,.62);font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.08em;line-height:1;padding:6px 12px;border-radius:999px;text-decoration:none;transition:background .2s,color .2s}
+.lang-switch span.active{cursor:default}
+.lang-switch a:hover{color:#fff}
+.lang-switch span.active{background:var(--gold);color:var(--navy-950)}
 .nav-toggle{display:none;width:40px;height:40px;border:1px solid rgba(255,255,255,.2);border-radius:2px;background:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
 .nav-toggle span{display:block;width:16px;height:1.5px;background:#fff;transition:transform .22s,opacity .22s}
 body.nav-open .nav-toggle span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
@@ -153,10 +140,10 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
 .eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:26px}
 .eyebrow-line{width:34px;height:1px;background:var(--gold);flex:none}
 .hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.35rem,4.5vw,3.85rem);line-height:1.1;letter-spacing:-.035em;margin-bottom:26px;text-wrap:balance}
-html[data-lang="ko"] .hero h1{font-size:clamp(2.05rem,3.8vw,3.3rem);line-height:1.24;letter-spacing:-.03em}
+
 .hero h1 em{font-style:normal;color:var(--gold-light)}
 .lede{max-width:590px;font-size:clamp(1rem,1.1vw,1.09rem);line-height:1.8;color:rgba(226,232,240,.78);margin-bottom:38px}
-html[data-lang="ko"] .lede{line-height:1.85}
+
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
 .btn{display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border:1px solid transparent;border-radius:2px;font-family:var(--font-display);font-size:14.5px;font-weight:700;letter-spacing:.01em;line-height:1.2;text-decoration:none;transition:background .25s,border-color .25s,color .25s}
 .btn-arrow{display:inline-block;transition:transform .25s}
@@ -201,7 +188,7 @@ html[data-lang="ko"] .lede{line-height:1.85}
 .section-dark .sec-rule{background:rgba(197,160,89,.6)}
 .sec-head-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px 56px;align-items:end}
 .sec-head h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.9rem,3.05vw,2.75rem);line-height:1.16;letter-spacing:-.03em;text-wrap:balance}
-html[data-lang="ko"] .sec-head h2{line-height:1.28;letter-spacing:-.025em}
+
 .sec-sub{justify-self:end;max-width:440px;font-size:15.5px;line-height:1.78;color:var(--slate)}
 .section-dark .sec-sub{color:rgba(226,232,240,.7)}
 
@@ -227,7 +214,7 @@ html[data-lang="ko"] .sec-head h2{line-height:1.28;letter-spacing:-.025em}
 .vertical p{font-size:15px;line-height:1.76;color:var(--slate);margin-bottom:24px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .tags li{font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--navy-900);background:var(--off);border:1px solid rgba(15,23,42,.1);border-radius:2px;padding:5px 10px;line-height:1.3}
-html[data-lang="ko"] .tags li{letter-spacing:.02em;font-size:11.5px}
+
 .vertical-note{display:flex;align-items:flex-start;gap:12px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.7;color:var(--slate)}
 .vertical-note svg{width:18px;height:18px;flex:none;margin-top:4px;color:var(--gold-deep)}
 
@@ -251,7 +238,7 @@ html[data-lang="ko"] .tags li{letter-spacing:.02em;font-size:11.5px}
 .check-list li{display:flex;gap:14px;padding:17px 0;border-top:1px solid rgba(255,255,255,.1);font-size:15px;line-height:1.72;color:rgba(226,232,240,.87)}
 .check-list li:first-child{border-top:0;padding-top:6px}
 .check{flex:none;width:20px;height:20px;margin-top:5px;color:var(--gold-light)}
-html[data-lang="ko"] .check-list li{font-size:14.8px;line-height:1.8}
+
 
 /* ---------- 05 Contact ---------- */
 .contact-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:28px;align-items:stretch}
@@ -301,7 +288,7 @@ html[data-lang="ko"] .check-list li{font-size:14.8px;line-height:1.8}
 .footer-contact a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(197,160,89,.55);padding-bottom:1px;transition:color .2s,border-color .2s;word-break:break-word}
 .footer-contact a:hover{color:var(--gold-light);border-color:var(--gold-light)}
 .footer-sep{color:rgba(226,232,240,.35)}
-html[data-lang="ko"] .footer-contact{letter-spacing:0}
+
 
 /* ---------- Reveal on scroll ---------- */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -356,7 +343,7 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
   .btn{padding:14px 22px;font-size:14px}
 }
 @media (max-width:380px){
-  .lang-switch button{padding:6px 10px}
+  .lang-switch a,.lang-switch span{padding:6px 10px}
   .header-inner{gap:14px}
   .brand{gap:8px}
   .brand-name{font-size:15px;letter-spacing:.2em}
@@ -366,11 +353,30 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* ---------- Inquiry form: status, fallback, honeypot, copy buttons ---------- */
+.hp-field{position:absolute !important;left:-9999px !important;width:1px !important;height:1px !important;opacity:0 !important;pointer-events:none}
+.btn-submit[disabled]{opacity:.62;cursor:wait}
+.form-status.ok,.form-status.err{padding:12px 14px;border-radius:2px;border:1px solid transparent}
+.form-status.ok{background:#ECFDF5;border-color:#A7F3D0;color:#14532d}
+.form-status.err{background:#FEF2F2;border-color:#FECACA;color:#7F1D1D}
+.form-fallback{padding:18px 18px 16px;background:#FFF7F7;border:1px solid rgba(220,38,38,.22);border-radius:3px}
+.form-fallback[hidden]{display:none}
+.fb-title{font-size:13.5px;font-weight:600;line-height:1.6;color:#7F1D1D;margin-bottom:12px}
+.copy-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.copy-btn{display:inline-flex;align-items:center;gap:10px;max-width:100%;border:1px solid #CBD5E1;background:#fff;border-radius:2px;padding:9px 12px;font-size:13px;font-weight:600;line-height:1.3;color:var(--navy-900);transition:border-color .2s,background .2s}
+.copy-btn:hover{border-color:var(--gold)}
+.copy-btn .copy-val{word-break:break-all;text-align:left}
+.copy-btn .copy-act{font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);flex:none}
+.copy-btn.copied{border-color:#16A34A;background:#F0FDF4}
+.copy-btn.copied .copy-act{color:#15803D}
+.mailto-alt{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--navy-900);text-decoration:underline;text-decoration-color:rgba(197,160,89,.8);text-underline-offset:3px}
+.mailto-alt:hover{color:var(--gold-deep)}
 </style>
 </head>
 <body>
 
-<a class="skip-link" href="#main"><span class="l-en">Skip to content</span><span class="l-ko">본문으로 건너뛰기</span></a>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="container header-inner">
@@ -383,23 +389,23 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
       </svg>
       <span class="brand-text">
         <span class="brand-name">KORVA</span>
-        <span class="brand-sub"><span class="l-en">Global Trade &amp; Sourcing</span><span class="l-ko">글로벌 무역·소싱</span></span>
+        <span class="brand-sub">Global Trade &amp; Sourcing</span>
       </span>
     </a>
 
     <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="#pillars"><span class="l-en">Pillars</span><span class="l-ko">원칙</span></a>
-      <a href="#verticals"><span class="l-en">Verticals</span><span class="l-ko">품목</span></a>
-      <a href="#process"><span class="l-en">Process</span><span class="l-ko">절차</span></a>
-      <a href="#why"><span class="l-en">Why KORVA</span><span class="l-ko">왜 KORVA</span></a>
-      <a href="#contact"><span class="l-en">Contact</span><span class="l-ko">문의</span></a>
+      <a href="#pillars">Pillars</a>
+      <a href="#verticals">Verticals</a>
+      <a href="#process">Process</a>
+      <a href="#why">Why KORVA</a>
+      <a href="#contact">Contact</a>
     </nav>
 
     <div class="header-right">
-      <div class="lang-switch" role="group" aria-label="Language / 언어">
-        <button type="button" data-set-lang="en" class="active" aria-pressed="true">EN</button>
-        <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
-      </div>
+      <nav class="lang-switch" aria-label="Language">
+        <span class="active" aria-current="true">EN</span>
+        <a href="./ko/" hreflang="ko" lang="ko">한국어</a>
+      </nav>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -417,68 +423,58 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
     <div class="hero-copy">
       <p class="eyebrow">
         <span class="eyebrow-line" aria-hidden="true"></span>
-        <span class="l-en">KORVA · Global Trade &amp; Sourcing · South Korea</span>
-        <span class="l-ko">KORVA · 글로벌 무역·소싱 · 대한민국</span>
+        KORVA · Global Trade &amp; Sourcing · South Korea
       </p>
-      <h1 id="hero-title">
-        <span class="l-en">Connecting Global Distributors <em>Directly</em> with Verified Korean Manufacturers.</span>
-        <span class="l-ko">해외 유통사와 검증된 한국 제조사를 <em>직접</em> 연결합니다.</span>
-      </h1>
-      <p class="lede l-en">KORVA is a South Korea-based export sourcing desk connecting global buyers with verified Korean manufacturers. We find the right manufacturer for your brief, introduce you directly, and let you contract, pay, and ship on your own terms.</p>
-      <p class="lede l-ko">KORVA는 대한민국에 기반을 둔 수출 소싱 데스크입니다. 요청하신 조건에 맞는 한국 제조사를 찾아 바이어에게 직접 소개합니다. 계약과 결제, 선적은 바이어가 직접 진행합니다.</p>
+      <h1 id="hero-title">Connecting Global Distributors <em>Directly</em> with Verified Korean Manufacturers.</h1>
+      <p class="lede">KORVA is a South Korea-based export sourcing desk connecting global buyers with verified Korean manufacturers. We find the right manufacturer for your brief, introduce you directly, and let you contract, pay, and ship on your own terms.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#contact" data-role="buyer">
-          <span class="l-en">Request Sourcing</span><span class="l-ko">소싱 문의하기</span><span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          Request Sourcing<span class="btn-arrow" aria-hidden="true">&rarr;</span>
         </a>
         <a class="btn btn-ghost" href="#contact" data-role="manufacturer">
-          <span class="l-en">For Manufacturers</span><span class="l-ko">제조사 문의</span><span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          For Manufacturers<span class="btn-arrow" aria-hidden="true">&rarr;</span>
         </a>
       </div>
       <ul class="hero-points">
-        <li><span class="l-en">Zero sourcing fee for buyers</span><span class="l-ko">바이어 소싱 수수료 0원</span></li>
-        <li><span class="l-en">Direct factory contracts</span><span class="l-ko">공장 직계약</span></li>
-        <li><span class="l-en">English &middot; 한국어</span><span class="l-ko">한국어 &middot; English</span></li>
+        <li>Zero sourcing fee for buyers</li>
+        <li>Direct factory contracts</li>
+        <li>English &middot; Korean</li>
       </ul>
     </div>
 
     <aside class="profile-card" aria-label="Desk profile">
       <div class="profile-top">
-        <span class="profile-label"><span class="l-en">Desk Profile</span><span class="l-ko">데스크 개요</span></span>
+        <span class="profile-label">Desk Profile</span>
         <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/>
         </svg>
       </div>
       <dl class="profile-list">
         <div>
-          <dt><span class="l-en">Desk</span><span class="l-ko">데스크</span></dt>
-          <dd><span class="l-en">Korean export sourcing desk</span><span class="l-ko">한국 수출 소싱 데스크</span></dd>
+          <dt>Desk</dt>
+          <dd>Korean export sourcing desk</dd>
         </div>
         <div>
-          <dt><span class="l-en">Location</span><span class="l-ko">소재지</span></dt>
-          <dd><span class="l-en">South Korea</span><span class="l-ko">대한민국</span></dd>
+          <dt>Location</dt>
+          <dd>South Korea</dd>
         </div>
         <div>
-          <dt><span class="l-en">Focus</span><span class="l-ko">취급 품목</span></dt>
-          <dd><span class="l-en"><span class="nb">K-Beauty &amp; Derma</span> &middot; <span class="nb">K-Food &amp; Snacks</span> &middot; <span class="nb">K-Outdoor &amp; Lifestyle</span></span><span class="l-ko"><span class="nb">K-뷰티·더마</span> &middot; <span class="nb">K-푸드·스낵</span> &middot; <span class="nb">K-아웃도어·라이프스타일</span></span></dd>
+          <dt>Focus</dt>
+          <dd><span class="nb">K-Beauty &amp; Derma</span> &middot; <span class="nb">K-Food &amp; Snacks</span> &middot; <span class="nb">K-Outdoor &amp; Lifestyle</span></dd>
         </div>
         <div>
-          <dt><span class="l-en">Buyer fee</span><span class="l-ko">바이어 수수료</span></dt>
-          <dd class="fee"><span class="l-en">Zero &mdash; funded by manufacturer commission</span><span class="l-ko">0원 &mdash; 제조사 커미션으로 운영</span></dd>
+          <dt>Buyer fee</dt>
+          <dd class="fee">Zero &mdash; funded by manufacturer commission</dd>
         </div>
       </dl>
     </aside>
   </div>
 
   <div class="hero-strip">
-    <div class="container strip-inner l-en" aria-hidden="true">
+    <div class="container strip-inner" aria-hidden="true">
       <span class="strip-item">K-Beauty &amp; Derma</span>
       <span class="strip-item">K-Food &amp; Snacks</span>
       <span class="strip-item">K-Outdoor &amp; Lifestyle</span>
-    </div>
-    <div class="container strip-inner l-ko" aria-hidden="true">
-      <span class="strip-item">K-뷰티 · 더마</span>
-      <span class="strip-item">K-푸드 · 스낵</span>
-      <span class="strip-item">K-아웃도어 · 라이프스타일</span>
     </div>
   </div>
 </section>
@@ -487,10 +483,10 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
 <section class="section pillars" id="pillars" aria-labelledby="pillars-title">
   <div class="container">
     <header class="sec-head reveal">
-      <p class="sec-label"><span class="sec-num">01</span><span class="sec-rule" aria-hidden="true"></span><span class="l-en">Core Pillars</span><span class="l-ko">핵심 원칙</span></p>
+      <p class="sec-label"><span class="sec-num">01</span><span class="sec-rule" aria-hidden="true"></span>Core Pillars</p>
       <div class="sec-head-grid">
-        <h2 id="pillars-title"><span class="l-en">A sourcing desk built on three simple principles.</span><span class="l-ko">세 가지 원칙 위에 세운 소싱 데스크.</span></h2>
-        <p class="sec-sub"><span class="l-en">No hidden margins, no middleman holding your money, and no language barrier between you and the factory.</span><span class="l-ko">숨은 마진도, 대금을 대신 쥐는 중간상도, 공장과 바이어 사이의 언어 장벽도 없습니다.</span></p>
+        <h2 id="pillars-title">A sourcing desk built on three simple principles.</h2>
+        <p class="sec-sub">No hidden margins, no middleman holding your money, and no language barrier between you and the factory.</p>
       </div>
     </header>
 
@@ -502,8 +498,8 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
             <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.25"/><path d="M21 3 3 21"/>
           </svg>
         </div>
-        <h3><span class="l-en">Zero Sourcing Fee for Buyers</span><span class="l-ko">바이어 소싱 수수료 0원</span></h3>
-        <p><span class="l-en">Working with KORVA costs the buyer nothing. Our fee is a referral commission paid by the manufacturer, agreed in advance before any introduction is made.</span><span class="l-ko">바이어가 KORVA를 이용하는 비용은 없습니다. 수수료는 제조사가 지급하는 추천 커미션으로 충당하며, 소개 전에 미리 합의합니다.</span></p>
+        <h3>Zero Sourcing Fee for Buyers</h3>
+        <p>Working with KORVA costs the buyer nothing. Our fee is a referral commission paid by the manufacturer, agreed in advance before any introduction is made.</p>
       </article>
 
       <article class="pillar reveal">
@@ -513,8 +509,8 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
             <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 16.5h4.5"/>
           </svg>
         </div>
-        <h3><span class="l-en">Direct Factory Contracts &amp; Payment</span><span class="l-ko">공장 직계약·직접 결제</span></h3>
-        <p><span class="l-en">KORVA never holds your funds and never stands between you and the manufacturer. Contracts, payments, customs, and shipping are executed directly between buyer and manufacturer.</span><span class="l-ko">KORVA는 바이어의 대금을 보관하지 않으며, 바이어와 제조사 사이에 끼어들지 않습니다. 계약, 결제, 통관, 선적은 바이어와 제조사가 직접 진행합니다.</span></p>
+        <h3>Direct Factory Contracts &amp; Payment</h3>
+        <p>KORVA never holds your funds and never stands between you and the manufacturer. Contracts, payments, customs, and shipping are executed directly between buyer and manufacturer.</p>
       </article>
 
       <article class="pillar reveal">
@@ -524,8 +520,8 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
             <path d="M4 4h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 2.6V13H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.4L15.5 18H11a2 2 0 0 1-2-2v-1"/>
           </svg>
         </div>
-        <h3><span class="l-en">Bilingual Sourcing &amp; Communication</span><span class="l-ko">한영 이중언어 소싱·커뮤니케이션</span></h3>
-        <p><span class="l-en">From specification sheets and samples to quotations, labels, and follow-ups, we run the conversation in both Korean and English so nothing is lost between your team and the factory.</span><span class="l-ko">제품 사양서와 샘플부터 견적, 라벨, 후속 응대까지 한국어와 영어로 함께 진행합니다. 본사 팀과 공장 사이에서 놓치는 내용이 없게 합니다.</span></p>
+        <h3>Bilingual Sourcing &amp; Communication</h3>
+        <p>From specification sheets and samples to quotations, labels, and follow-ups, we run the conversation in both Korean and English so nothing is lost between your team and the factory.</p>
       </article>
     </div>
   </div>
@@ -535,10 +531,10 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
 <section class="section section-alt verticals" id="verticals" aria-labelledby="verticals-title">
   <div class="container">
     <header class="sec-head reveal">
-      <p class="sec-label"><span class="sec-num">02</span><span class="sec-rule" aria-hidden="true"></span><span class="l-en">Product Verticals</span><span class="l-ko">취급 품목</span></p>
+      <p class="sec-label"><span class="sec-num">02</span><span class="sec-rule" aria-hidden="true"></span>Product Verticals</p>
       <div class="sec-head-grid">
-        <h2 id="verticals-title"><span class="l-en">Three categories. One trusted desk in Korea.</span><span class="l-ko">세 가지 품목군, 하나의 신뢰할 수 있는 데스크.</span></h2>
-        <p class="sec-sub"><span class="l-en">We focus on where Korean manufacturers are genuinely competitive &mdash; and we tell you plainly when they are not.</span><span class="l-ko">한국 제조사가 실제로 경쟁력이 있는 품목에 집중하되, 그렇지 않을 때는 솔직하게 말씀드립니다.</span></p>
+        <h2 id="verticals-title">Three categories. One trusted desk in Korea.</h2>
+        <p class="sec-sub">We focus on where Korean manufacturers are genuinely competitive &mdash; and we tell you plainly when they are not.</p>
       </div>
     </header>
 
@@ -549,13 +545,13 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
             <rect x="8" y="9" width="8" height="12" rx="1.8"/><path d="M10 9V6h4v3"/><path d="M10.5 5.5V3h3v2.5"/><path d="M10.5 13.5h3"/>
           </svg>
         </div>
-        <h3><span class="l-en">K-Beauty &amp; Derma</span><span class="l-ko">K-뷰티·더마</span></h3>
-        <p><span class="l-en">Skincare, derma cosmetics, baby care, and color cosmetics from Korean manufacturers.</span><span class="l-ko">한국 제조사의 스킨케어, 더마 화장품, 베이비 케어, 색조 화장품.</span></p>
+        <h3>K-Beauty &amp; Derma</h3>
+        <p>Skincare, derma cosmetics, baby care, and color cosmetics from Korean manufacturers.</p>
         <ul class="tags">
-          <li><span class="l-en">Skincare</span><span class="l-ko">스킨케어</span></li>
-          <li><span class="l-en">Derma</span><span class="l-ko">더마</span></li>
-          <li><span class="l-en">Baby care</span><span class="l-ko">베이비 케어</span></li>
-          <li><span class="l-en">Color cosmetics</span><span class="l-ko">색조 화장품</span></li>
+          <li>Skincare</li>
+          <li>Derma</li>
+          <li>Baby care</li>
+          <li>Color cosmetics</li>
         </ul>
       </article>
 
@@ -565,14 +561,14 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
             <path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 7.5c-.6-.8-.6-1.5 0-2.4M13 7.5c-.6-.8-.6-1.5 0-2.4M20.5 16.5c0 1.7-1.2 2.5-2.5 2.5"/>
           </svg>
         </div>
-        <h3><span class="l-en">K-Food &amp; Snacks</span><span class="l-ko">K-푸드·스낵</span></h3>
-        <p><span class="l-en">Seaweed, snacks, home meal replacements (HMR), beverages, and frozen foods.</span><span class="l-ko">김, 스낵, 가정간편식(HMR), 음료, 냉동식품.</span></p>
+        <h3>K-Food &amp; Snacks</h3>
+        <p>Seaweed, snacks, home meal replacements (HMR), beverages, and frozen foods.</p>
         <ul class="tags">
-          <li><span class="l-en">Seaweed</span><span class="l-ko">김</span></li>
-          <li><span class="l-en">Snacks</span><span class="l-ko">스낵</span></li>
-          <li><span class="l-en">HMR</span><span class="l-ko">가정간편식</span></li>
-          <li><span class="l-en">Beverages</span><span class="l-ko">음료</span></li>
-          <li><span class="l-en">Frozen food</span><span class="l-ko">냉동식품</span></li>
+          <li>Seaweed</li>
+          <li>Snacks</li>
+          <li>HMR</li>
+          <li>Beverages</li>
+          <li>Frozen food</li>
         </ul>
       </article>
 
@@ -582,20 +578,19 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
             <path d="M12 4 3 20h18L12 4Z"/><path d="M12 4v16"/><path d="M8.2 20 12 13.5 15.8 20"/>
           </svg>
         </div>
-        <h3><span class="l-en">K-Outdoor &amp; Lifestyle</span><span class="l-ko">K-아웃도어·라이프스타일</span></h3>
-        <p><span class="l-en">Flameless cookware, camping gear, and practical everyday household goods.</span><span class="l-ko">무화염 조리기구, 캠핑 장비, 실용적인 생활용품.</span></p>
+        <h3>K-Outdoor &amp; Lifestyle</h3>
+        <p>Flameless cookware, camping gear, and practical everyday household goods.</p>
         <ul class="tags">
-          <li><span class="l-en">Flameless cookware</span><span class="l-ko">무화염 조리기구</span></li>
-          <li><span class="l-en">Camping gear</span><span class="l-ko">캠핑 장비</span></li>
-          <li><span class="l-en">Daily goods</span><span class="l-ko">생활용품</span></li>
+          <li>Flameless cookware</li>
+          <li>Camping gear</li>
+          <li>Daily goods</li>
         </ul>
       </article>
     </div>
 
     <p class="vertical-note reveal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-      <span class="l-en">Looking for something outside these three categories? If it is made in Korea, send us the details &mdash; we will tell you honestly whether we can source it.</span>
-      <span class="l-ko">이 세 가지 외의 품목을 찾으시나요? 한국에서 만드는 제품이라면 무엇이든 알려 주십시오. 소싱 가능 여부를 솔직하게 답해 드립니다.</span>
+      <span>Looking for something outside these three categories? If it is made in Korea, send us the details &mdash; we will tell you honestly whether we can source it.</span>
     </p>
   </div>
 </section>
@@ -604,33 +599,33 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
 <section class="section process" id="process" aria-labelledby="process-title">
   <div class="container">
     <header class="sec-head reveal">
-      <p class="sec-label"><span class="sec-num">03</span><span class="sec-rule" aria-hidden="true"></span><span class="l-en">How It Works</span><span class="l-ko">진행 절차</span></p>
+      <p class="sec-label"><span class="sec-num">03</span><span class="sec-rule" aria-hidden="true"></span>How It Works</p>
       <div class="sec-head-grid">
-        <h2 id="process-title"><span class="l-en">From first inquiry to direct shipment &mdash; four clear steps.</span><span class="l-ko">첫 문의부터 직접 선적까지, 네 단계.</span></h2>
-        <p class="sec-sub"><span class="l-en">No guesswork, no silent markups, no chasing through layers of agents.</span><span class="l-ko">추측도, 숨은 마진도, 여러 단계의 에이전트를 쫓아다닐 일도 없습니다.</span></p>
+        <h2 id="process-title">From first inquiry to direct shipment &mdash; four clear steps.</h2>
+        <p class="sec-sub">No guesswork, no silent markups, no chasing through layers of agents.</p>
       </div>
     </header>
 
     <ol class="steps">
       <li class="step reveal">
         <span class="step-num" aria-hidden="true">01</span>
-        <h3><span class="l-en">Inquiry &amp; Requirements</span><span class="l-ko">문의·요구사항 접수</span></h3>
-        <p><span class="l-en">Tell us the product, target price, quantity, and destination market. We reply with an honest view of feasibility and the information we still need.</span><span class="l-ko">제품, 목표 단가, 수량, 수출 대상국을 알려 주십시오. 실행 가능성과 추가로 필요한 정보를 솔직하게 회신합니다.</span></p>
+        <h3>Inquiry &amp; Requirements</h3>
+        <p>Tell us the product, target price, quantity, and destination market. We reply with an honest view of feasibility and the information we still need.</p>
       </li>
       <li class="step reveal">
         <span class="step-num" aria-hidden="true">02</span>
-        <h3><span class="l-en">Vetted Manufacturer Shortlist</span><span class="l-ko">검증된 제조사 숏리스트</span></h3>
-        <p><span class="l-en">We match your brief against Korean manufacturers and present a shortlist with the details that matter &mdash; MOQ, certifications, sample terms, and export experience.</span><span class="l-ko">요청 조건에 맞는 한국 제조사를 찾아, MOQ·인증·샘플 조건·수출 경험 등 중요한 정보를 담은 숏리스트를 제시합니다.</span></p>
+        <h3>Vetted Manufacturer Shortlist</h3>
+        <p>We match your brief against Korean manufacturers and present a shortlist with the details that matter &mdash; MOQ, certifications, sample terms, and export experience.</p>
       </li>
       <li class="step reveal">
         <span class="step-num" aria-hidden="true">03</span>
-        <h3><span class="l-en">Direct Introduction <span class="nb">(Non-circumvention)</span></span><span class="l-ko">직접 소개 <span class="nb">(비우회 합의)</span></span></h3>
-        <p><span class="l-en">Once you approve the shortlist, we introduce you directly to the manufacturer. A simple <span class="nb">non-circumvention</span> understanding keeps the introduction fair for every party.</span><span class="l-ko">숏리스트를 승인하시면 제조사와 바이어를 직접 소개합니다. 간단한 비우회<span class="nb">(non-circumvention)</span> 합의로 모든 당사자에게 공정한 거래가 유지됩니다.</span></p>
+        <h3>Direct Introduction <span class="nb">(Non-circumvention)</span></h3>
+        <p>Once you approve the shortlist, we introduce you directly to the manufacturer. A simple <span class="nb">non-circumvention</span> understanding keeps the introduction fair for every party.</p>
       </li>
       <li class="step reveal">
         <span class="step-num" aria-hidden="true">04</span>
-        <h3><span class="l-en">Direct Contract &amp; Shipment</span><span class="l-ko">직계약·직접 선적</span></h3>
-        <p><span class="l-en">You contract, pay, and arrange shipment directly with the manufacturer. KORVA stays on call for translation and follow-through whenever you need it.</span><span class="l-ko">계약, 결제, 선적은 바이어와 제조사가 직접 진행합니다. 통역과 후속 응대가 필요할 때 KORVA가 곁에서 돕습니다.</span></p>
+        <h3>Direct Contract &amp; Shipment</h3>
+        <p>You contract, pay, and arrange shipment directly with the manufacturer. KORVA stays on call for translation and follow-through whenever you need it.</p>
       </li>
     </ol>
   </div>
@@ -640,10 +635,10 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
 <section class="section section-dark why" id="why" aria-labelledby="why-title">
   <div class="container">
     <header class="sec-head reveal">
-      <p class="sec-label"><span class="sec-num">04</span><span class="sec-rule" aria-hidden="true"></span><span class="l-en">Why KORVA</span><span class="l-ko">왜 KORVA인가</span></p>
+      <p class="sec-label"><span class="sec-num">04</span><span class="sec-rule" aria-hidden="true"></span>Why KORVA</p>
       <div class="sec-head-grid">
-        <h2 id="why-title"><span class="l-en">One desk, two sides &mdash; each treated fairly.</span><span class="l-ko">하나의 데스크, 두 편의 당사자 &mdash; 모두에게 공정하게.</span></h2>
-        <p class="sec-sub"><span class="l-en">KORVA takes no side against the other. Buyers get a clear, direct route into Korea. Manufacturers get export-ready demand without building an export department.</span><span class="l-ko">KORVA는 어느 한쪽 편만 들지 않습니다. 바이어에게는 한국으로 가는 명확하고 직접적인 길을, 제조사에게는 수출 조직 없이도 해외 수요를 만날 기회를 드립니다.</span></p>
+        <h2 id="why-title">One desk, two sides &mdash; each treated fairly.</h2>
+        <p class="sec-sub">KORVA takes no side against the other. Buyers get a clear, direct route into Korea. Manufacturers get export-ready demand without building an export department.</p>
       </div>
     </header>
 
@@ -654,26 +649,26 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12M12 12 5 16.8M12 12l7 4.8"/></svg>
           </span>
           <div>
-            <p class="why-kicker"><span class="l-en">For Global Buyers</span><span class="l-ko">해외 바이어에게</span></p>
-            <h3><span class="l-en">A direct route into Korea.</span><span class="l-ko">한국으로 가는 직접적인 길.</span></h3>
+            <p class="why-kicker">For Global Buyers</p>
+            <h3>A direct route into Korea.</h3>
           </div>
         </div>
         <ul class="check-list">
           <li>
             <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
-            <span class="l-en">A Korean desk that speaks both your language and the factory&rsquo;s &mdash; without agents stacking fees at every step.</span><span class="l-ko">바이어의 언어와 공장의 언어를 모두 구사하는 현지 데스크 &mdash; 단계마다 수수료를 얹는 에이전트 없이.</span>
+            <span>A Korean desk that speaks both your language and the factory&rsquo;s &mdash; without agents stacking fees at every step.</span>
           </li>
           <li>
             <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
-            <span class="l-en">Honest feasibility checks before you commit to samples, travel, or certification.</span><span class="l-ko">샘플, 출장, 인증에 비용을 쓰기 전에 실행 가능성을 솔직하게 검토합니다.</span>
+            <span>Honest feasibility checks before you commit to samples, travel, or certification.</span>
           </li>
           <li>
             <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
-            <span class="l-en">Access to Korean manufacturers that do not run their own overseas sales team or answer English enquiries.</span><span class="l-ko">자체 해외영업팀이 없거나 영문 문의를 어려워하는 한국 제조사까지 연결합니다.</span>
+            <span>Access to Korean manufacturers that do not run their own overseas sales team or answer English enquiries.</span>
           </li>
           <li>
             <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
-            <span class="l-en">You keep full control: direct contract, direct payment, direct relationship.</span><span class="l-ko">계약, 결제, 관계 전부 바이어가 직접 관리합니다.</span>
+            <span>You keep full control: direct contract, direct payment, direct relationship.</span>
           </li>
         </ul>
       </article>
@@ -684,26 +679,26 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l5 3.2V10l5 3.2V6l5 2.6V21"/><path d="M8.5 21v-4h3v4"/></svg>
           </span>
           <div>
-            <p class="why-kicker"><span class="l-en">For Korean Manufacturers</span><span class="l-ko">한국 제조사에게</span></p>
-            <h3><span class="l-en">Export demand, without the export department.</span><span class="l-ko">수출 전담팀 없이도, 해외 수요를.</span></h3>
+            <p class="why-kicker">For Korean Manufacturers</p>
+            <h3>Export demand, without the export department.</h3>
           </div>
         </div>
         <ul class="check-list">
           <li>
             <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
-            <span class="l-en">Your products presented to overseas distributors in clear English, with your terms kept intact.</span><span class="l-ko">제품을 해외 유통사에 명확한 영어로 소개하되, 제시 조건은 그대로 유지합니다.</span>
+            <span>Your products presented to overseas distributors in clear English, with your terms kept intact.</span>
           </li>
           <li>
             <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
-            <span class="l-en">We screen buyer requirements first, so you spend your time on serious enquiries.</span><span class="l-ko">바이어 요건을 미리 검토해, 진지한 문의에만 시간을 쓰게 합니다.</span>
+            <span>We screen buyer requirements first, so you spend your time on serious enquiries.</span>
           </li>
           <li>
             <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
-            <span class="l-en">Export opportunities without a trade-show booth, an export department, or an English website.</span><span class="l-ko">전시회 부스도, 수출 전담팀도, 영문 홈페이지도 없이 수출 기회를 만납니다.</span>
+            <span>Export opportunities without a trade-show booth, an export department, or an English website.</span>
           </li>
           <li>
             <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
-            <span class="l-en">You contract and receive payment directly from the buyer &mdash; we never touch your money.</span><span class="l-ko">계약과 대금 수령은 바이어와 직접 합니다. KORVA는 대금에 개입하지 않습니다.</span>
+            <span>You contract and receive payment directly from the buyer &mdash; we never touch your money.</span>
           </li>
         </ul>
       </article>
@@ -715,90 +710,110 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
 <section class="section section-alt contact" id="contact" aria-labelledby="contact-title">
   <div class="container">
     <header class="sec-head reveal">
-      <p class="sec-label"><span class="sec-num">05</span><span class="sec-rule" aria-hidden="true"></span><span class="l-en">Contact Desk</span><span class="l-ko">문의 데스크</span></p>
+      <p class="sec-label"><span class="sec-num">05</span><span class="sec-rule" aria-hidden="true"></span>Contact Desk</p>
       <div class="sec-head-grid">
-        <h2 id="contact-title"><span class="l-en">Tell us what you need sourced &mdash; or what you make.</span><span class="l-ko">무엇을 소싱해야 하는지, 혹은 무엇을 만드는지 알려 주세요.</span></h2>
-        <p class="sec-sub"><span class="l-en">Send a short message with your product, volume, and market. We reply in English or Korean.</span><span class="l-ko">제품, 수량, 시장을 간단히 적어 보내 주십시오. 한국어 또는 영어로 답장합니다.</span></p>
+        <h2 id="contact-title">Tell us what you need sourced &mdash; or what you make.</h2>
+        <p class="sec-sub">Send a short message with your product, volume, and market. We reply in English or Korean.</p>
       </div>
     </header>
 
     <div class="contact-grid">
       <aside class="contact-card reveal">
-        <p class="contact-kicker"><span class="l-en">KORVA Trade Desk</span><span class="l-ko">KORVA 트레이드 데스크</span></p>
-        <p class="contact-name"><span class="l-en">Suin Yu</span><span class="l-ko">유수인 (Suin Yu)</span></p>
-        <p class="contact-role"><span class="l-en">Contact &mdash; Global Sourcing Lead</span><span class="l-ko">글로벌 소싱 담당</span></p>
+        <p class="contact-kicker">KORVA Trade Desk</p>
+        <p class="contact-name">Suin Yu</p>
+        <p class="contact-role">Contact &mdash; Global Sourcing Lead</p>
         <ul class="contact-list">
           <li>
-            <span class="c-label"><span class="l-en">Location</span><span class="l-ko">소재지</span></span>
-            <span class="c-val"><span class="l-en">South Korea</span><span class="l-ko">대한민국</span></span>
+            <span class="c-label">Location</span>
+            <span class="c-val">South Korea</span>
           </li>
           <li>
-            <span class="c-label"><span class="l-en">Representative &middot; General Inquiries</span><span class="l-ko">대표 문의 이메일</span></span>
+            <span class="c-label">Representative &middot; General Inquiries</span>
             <span class="c-val"><a href="mailto:korva.trade@outlook.com" data-korva-email>korva.trade@outlook.com</a></span>
           </li>
           <li>
-            <span class="c-label"><span class="l-en">Direct &middot; Suin Yu, Global Sourcing Lead</span><span class="l-ko">담당자 직통 &middot; 유수인</span></span>
+            <span class="c-label">Direct &middot; Suin Yu, Global Sourcing Lead</span>
             <span class="c-val"><a href="mailto:suinyu.korva@gmail.com" data-korva-email-direct>suinyu.korva@gmail.com</a></span>
           </li>
           <li>
-            <span class="c-label"><span class="l-en">Phone</span><span class="l-ko">전화</span></span>
+            <span class="c-label">Phone</span>
             <span class="c-val"><a href="tel:+821052345513" data-korva-phone>+82-10-5234-5513</a></span>
           </li>
         </ul>
-        <p class="contact-langs">English &middot; 한국어</p>
+        <p class="contact-langs">English &middot; Korean</p>
       </aside>
 
-      <form class="contact-form reveal" id="inquiry-form" method="post" action="mailto:korva.trade@outlook.com" enctype="text/plain">
+      <form class="contact-form reveal" id="inquiry-form" method="post" action="https://formsubmit.co/suinyu.korva@gmail.com">
+        <input type="hidden" name="_subject" value="KORVA Inquiry — Website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
         <div class="form-row">
           <div class="field">
-            <label for="f-name"><span class="l-en">Your name <abbr title="required">*</abbr></span><span class="l-ko">이름 <abbr title="필수">*</abbr></span></label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required data-ph-en="Full name" data-ph-ko="성명">
+            <label for="f-name">Your name <abbr title="required">*</abbr></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Full name" required>
           </div>
           <div class="field">
-            <label for="f-company"><span class="l-en">Company</span><span class="l-ko">회사명</span></label>
-            <input id="f-company" name="company" type="text" autocomplete="organization" data-ph-en="Company or organisation" data-ph-ko="회사 또는 단체명">
+            <label for="f-company">Company</label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" placeholder="Company or organisation">
           </div>
         </div>
 
         <div class="form-row">
           <div class="field">
-            <label for="f-country"><span class="l-en">Country <abbr title="required">*</abbr></span><span class="l-ko">국가 <abbr title="필수">*</abbr></span></label>
-            <input id="f-country" name="country" type="text" autocomplete="country-name" required data-ph-en="e.g. United Kingdom" data-ph-ko="예: 대한민국">
+            <label for="f-email">Email <abbr title="required">*</abbr></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
           </div>
           <div class="field">
-            <label for="f-role"><span class="l-en">I am a&hellip; <abbr title="required">*</abbr></span><span class="l-ko">역할 <abbr title="필수">*</abbr></span></label>
+            <label for="f-country">Country <abbr title="required">*</abbr></label>
+            <input id="f-country" name="country" type="text" autocomplete="country-name" placeholder="e.g. United Kingdom" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="f-role">I am a&hellip; <abbr title="required">*</abbr></label>
             <select id="f-role" name="role" required>
-              <option value="buyer" data-en="Buyer / Distributor" data-ko="바이어 · 유통사">Buyer / Distributor</option>
-              <option value="manufacturer" data-en="Manufacturer" data-ko="제조사">Manufacturer</option>
-              <option value="other" data-en="Other" data-ko="기타">Other</option>
+              <option value="buyer">Buyer / Distributor</option>
+              <option value="manufacturer">Manufacturer</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-interest">Product interest <abbr title="required">*</abbr></label>
+            <select id="f-interest" name="interest" required>
+              <option value="beauty">K-Beauty &amp; Derma</option>
+              <option value="food">K-Food &amp; Snacks</option>
+              <option value="outdoor">K-Outdoor &amp; Lifestyle</option>
+              <option value="other">Other / multiple</option>
             </select>
           </div>
         </div>
 
         <div class="field">
-          <label for="f-interest"><span class="l-en">Product interest <abbr title="required">*</abbr></span><span class="l-ko">관심 품목 <abbr title="필수">*</abbr></span></label>
-          <select id="f-interest" name="interest" required>
-            <option value="beauty" data-en="K-Beauty &amp; Derma" data-ko="K-뷰티 · 더마">K-Beauty &amp; Derma</option>
-            <option value="food" data-en="K-Food &amp; Snacks" data-ko="K-푸드 · 스낵">K-Food &amp; Snacks</option>
-            <option value="outdoor" data-en="K-Outdoor &amp; Lifestyle" data-ko="K-아웃도어 · 라이프스타일">K-Outdoor &amp; Lifestyle</option>
-            <option value="other" data-en="Other / multiple" data-ko="기타 · 복수 품목">Other / multiple</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="f-message"><span class="l-en">Message <abbr title="required">*</abbr></span><span class="l-ko">메시지 <abbr title="필수">*</abbr></span></label>
-          <textarea id="f-message" name="message" rows="5" required data-ph-en="Product, target price, quantity, destination market — anything that helps us understand your enquiry." data-ph-ko="제품, 목표 단가, 수량, 수출 대상국 등 문의를 이해하는 데 도움이 되는 내용을 적어 주세요."></textarea>
+          <label for="f-message">Message <abbr title="required">*</abbr></label>
+          <textarea id="f-message" name="message" rows="5" required placeholder="Product, target price, quantity, destination market — anything that helps us understand your enquiry."></textarea>
         </div>
 
         <button type="submit" class="btn btn-primary btn-submit">
-          <span class="l-en">Open Email Draft</span><span class="l-ko">이메일 초안 열기</span><span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          <span class="btn-label">Send Inquiry</span><span class="btn-arrow" aria-hidden="true">&rarr;</span>
         </button>
 
-        <p class="form-note">
-          <span class="l-en">Submitting opens your email app with this enquiry pre-filled and addressed to <strong data-korva-email>korva.trade@outlook.com</strong> (cc: <strong data-korva-email-direct>suinyu.korva@gmail.com</strong>). Nothing is stored on or sent from this website.</span>
-          <span class="l-ko">제출하면 이메일 앱이 열리며 입력하신 문의가 <strong data-korva-email>korva.trade@outlook.com</strong> 앞으로(참조: <strong data-korva-email-direct>suinyu.korva@gmail.com</strong>) 채워집니다. 이 웹사이트에 저장되거나 전송되는 내용은 없습니다.</span>
-        </p>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+        <div class="form-fallback" id="form-fallback" hidden>
+          <p class="fb-title">Your inquiry could not be sent automatically. Please email us directly:</p>
+          <div class="copy-row">
+            <button type="button" class="copy-btn" data-copy="korva.trade@outlook.com"><span class="copy-val">korva.trade@outlook.com</span><span class="copy-act">Copy</span></button>
+            <button type="button" class="copy-btn" data-copy="suinyu.korva@gmail.com"><span class="copy-val">suinyu.korva@gmail.com</span><span class="copy-act">Copy</span></button>
+          </div>
+          <a class="mailto-alt" id="mailto-fallback" href="mailto:korva.trade@outlook.com">Open in your email app instead &rarr;</a>
+        </div>
+
+        <p class="form-note">
+          Your inquiry is delivered by email through FormSubmit to <strong data-korva-email-direct>suinyu.korva@gmail.com</strong> and used only to reply to you. Prefer your own email app? Write to <strong data-korva-email>korva.trade@outlook.com</strong> directly.
+        </p>
       </form>
     </div>
   </div>
@@ -819,132 +834,62 @@ html[data-lang="ko"] .footer-contact{letter-spacing:0}
         <span class="brand-name">KORVA</span>
       </a>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="#pillars"><span class="l-en">Pillars</span><span class="l-ko">원칙</span></a>
-        <a href="#verticals"><span class="l-en">Verticals</span><span class="l-ko">품목</span></a>
-        <a href="#process"><span class="l-en">Process</span><span class="l-ko">절차</span></a>
-        <a href="#why"><span class="l-en">Why KORVA</span><span class="l-ko">왜 KORVA</span></a>
-        <a href="#contact"><span class="l-en">Contact</span><span class="l-ko">문의</span></a>
+        <a href="#pillars">Pillars</a>
+        <a href="#verticals">Verticals</a>
+        <a href="#process">Process</a>
+        <a href="#why">Why KORVA</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
     <div class="footer-bottom">
       <p class="footer-copy">&copy; 2026 KORVA &middot; South Korea</p>
       <p class="footer-contact">
-        <span><span class="l-en">General: </span><span class="l-ko">대표 문의: </span><a href="mailto:korva.trade@outlook.com" data-korva-email>korva.trade@outlook.com</a></span>
+        <span>General: <a href="mailto:korva.trade@outlook.com" data-korva-email>korva.trade@outlook.com</a></span>
         <span class="footer-sep" aria-hidden="true">&middot;</span>
-        <span><span class="l-en">Direct (Suin Yu): </span><span class="l-ko">담당자 직통(유수인): </span><a href="mailto:suinyu.korva@gmail.com" data-korva-email-direct>suinyu.korva@gmail.com</a></span>
+        <span>Direct (Suin Yu): <a href="mailto:suinyu.korva@gmail.com" data-korva-email-direct>suinyu.korva@gmail.com</a></span>
       </p>
-      <p class="footer-legal">
-        <span class="l-en">Export sourcing desk. All contracts, payments, customs, and shipping are executed directly between buyers and manufacturers.</span>
-        <span class="l-ko">수출 소싱 데스크. 모든 계약, 결제, 통관, 선적은 바이어와 제조사가 직접 진행합니다.</span>
-      </p>
+      <p class="footer-legal">Export sourcing desk. All contracts, payments, customs, and shipping are executed directly between buyers and manufacturers.</p>
     </div>
   </div>
 </footer>
 
 <script>
 /* ============================================================================
-   KORVA CONFIG
+   KORVA CONFIG (English page)
    ----------------------------------------------------------------------------
-   이메일·전화번호를 바꾸려면 아래 값을 수정하면 됩니다.
-   (To change the contact details later, edit only this block.)
-   - email       : 대표·일반 문의 이메일 (폼 연결 주소)
-   - emailDirect : 담당자(Suin Yu) 직통 이메일 (폼 참조)
-   - index.html 안의 모든 이메일/전화 표시와 링크가 이 값으로 자동 동기화됩니다.
-     (data-korva-email = 대표 문의, data-korva-email-direct = 담당자 직통)
-   - 단, <head>의 JSON-LD(email/telephone)와 form action 속성도 함께 바꿔 주세요.
-     (검색: korva.trade / suinyu.korva / +82-10 / +821052345513)
+   - email        : representative · general inquiries
+   - emailDirect  : direct line for Suin Yu, Global Sourcing Lead
+   - formEndpoint : FormSubmit AJAX endpoint (inquiry form)
+   Every [data-korva-email], [data-korva-email-direct] and [data-korva-phone]
+   element follows these values. When the addresses change, also update the
+   JSON-LD in <head>, the form action, the copy buttons and the form note.
    ========================================================================== */
 var KORVA_CONFIG = {
   email: "korva.trade@outlook.com",
   emailDirect: "suinyu.korva@gmail.com",
   phoneDisplay: "+82-10-5234-5513",
-  phoneTel: "+821052345513"
+  phoneTel: "+821052345513",
+  formEndpoint: "https://formsubmit.co/ajax/suinyu.korva@gmail.com"
 };
 
 (function () {
   'use strict';
 
-  var root = document.documentElement;
   var CONFIG = KORVA_CONFIG;
-  var TITLES = {
-    en: "KORVA \u2014 Global Trade & Sourcing | K-Beauty, K-Food & K-Outdoor",
-    ko: "KORVA \u2014 글로벌 무역·소싱 | K-뷰티·K-푸드·K-아웃도어"
-  };
 
   /* ---------- Sync contact details from CONFIG ---------- */
   document.querySelectorAll('[data-korva-email]').forEach(function (el) {
-    if (el.tagName === 'A') {
-      el.href = 'mailto:' + CONFIG.email;
-      el.textContent = CONFIG.email;
-    } else {
-      el.textContent = CONFIG.email;
-    }
+    if (el.tagName === 'A') { el.href = 'mailto:' + CONFIG.email; el.textContent = CONFIG.email; }
+    else { el.textContent = CONFIG.email; }
   });
   document.querySelectorAll('[data-korva-email-direct]').forEach(function (el) {
-    if (el.tagName === 'A') {
-      el.href = 'mailto:' + CONFIG.emailDirect;
-      el.textContent = CONFIG.emailDirect;
-    } else {
-      el.textContent = CONFIG.emailDirect;
-    }
+    if (el.tagName === 'A') { el.href = 'mailto:' + CONFIG.emailDirect; el.textContent = CONFIG.emailDirect; }
+    else { el.textContent = CONFIG.emailDirect; }
   });
   document.querySelectorAll('[data-korva-phone]').forEach(function (el) {
-    if (el.tagName === 'A') {
-      el.href = 'tel:' + CONFIG.phoneTel.replace(/[^+\d]/g, '');
-      el.textContent = CONFIG.phoneDisplay;
-    } else {
-      el.textContent = CONFIG.phoneDisplay;
-    }
+    if (el.tagName === 'A') { el.href = 'tel:' + CONFIG.phoneTel.replace(/[^+\d]/g, ''); el.textContent = CONFIG.phoneDisplay; }
+    else { el.textContent = CONFIG.phoneDisplay; }
   });
-  var form = document.getElementById('inquiry-form');
-  if (form) { form.setAttribute('action', 'mailto:' + CONFIG.email); }
-
-  /* ---------- Language switching (EN default / KO toggle) ---------- */
-  var langButtons = document.querySelectorAll('[data-set-lang]');
-
-  function currentLang() {
-    return root.getAttribute('data-lang') === 'ko' ? 'ko' : 'en';
-  }
-
-  function setLang(lang) {
-    lang = (lang === 'ko') ? 'ko' : 'en';
-    root.setAttribute('data-lang', lang);
-    root.setAttribute('lang', lang);
-    try { localStorage.setItem('korva-lang', lang); } catch (e) {}
-
-    langButtons.forEach(function (btn) {
-      var active = btn.getAttribute('data-set-lang') === lang;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-
-    document.querySelectorAll('[data-ph-en]').forEach(function (el) {
-      el.setAttribute('placeholder', el.getAttribute('data-ph-' + lang) || '');
-    });
-    document.querySelectorAll('option[data-en]').forEach(function (opt) {
-      opt.textContent = opt.getAttribute('data-' + lang) || opt.textContent;
-    });
-
-    document.title = TITLES[lang];
-
-    var statusEl = document.getElementById('form-status');
-    if (statusEl && statusEl.getAttribute('data-state') === 'sent') {
-      statusEl.textContent = statusMessage(lang);
-    }
-    var navToggle = document.querySelector('.nav-toggle');
-    if (navToggle) {
-      navToggle.setAttribute('aria-label', lang === 'ko' ? '메뉴 열기' : 'Open menu');
-    }
-  }
-
-  langButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      setLang(btn.getAttribute('data-set-lang'));
-    });
-  });
-
-  /* Apply initial language (boot script already set the attribute) */
-  setLang(currentLang());
 
   /* ---------- Mobile navigation ---------- */
   var navToggle = document.querySelector('.nav-toggle');
@@ -981,79 +926,158 @@ var KORVA_CONFIG = {
     });
   });
 
-  /* ---------- Inquiry form -> mailto draft ---------- */
-  function statusMessage(lang) {
-    return lang === 'ko'
-      ? '이메일 앱이 열립니다. 열리지 않으면 ' + CONFIG.email + ' 또는 ' + CONFIG.emailDirect + ' 으로 직접 보내 주세요.'
-      : 'Your email app should open now. If it does not, please write to ' + CONFIG.email + ' or ' + CONFIG.emailDirect + ' directly.';
-  }
-
-  function fieldValue(data, key) {
-    var v = data.get(key);
-    return (v == null ? '' : String(v)).trim();
-  }
-
+  /* ---------- Inquiry form: FormSubmit AJAX (no mailto) ---------- */
+  var form = document.getElementById('inquiry-form');
   if (form) {
+    var submitBtn = form.querySelector('.btn-submit');
+    var submitLabel = submitBtn ? submitBtn.querySelector('.btn-label') : null;
+    var originalLabel = submitLabel ? submitLabel.textContent : '';
+    var statusEl = document.getElementById('form-status');
+    var fallbackEl = document.getElementById('form-fallback');
+    var mailtoAlt = document.getElementById('mailto-fallback');
+
+    var MSG = {
+      sending: 'Sending\u2026',
+      ok: 'Inquiry received. We will reply by email.',
+      err: 'Your inquiry could not be sent right now. Please email us directly using the addresses below.'
+    };
+
+    var setStatus = function (state, text) {
+      if (!statusEl) { return; }
+      statusEl.className = 'form-status' + (state ? ' ' + state : '');
+      statusEl.textContent = text || '';
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-
       if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
         form.reportValidity();
         return;
       }
 
-      var lang = currentLang();
+      var honey = form.querySelector('input[name="_honey"]');
+      if (honey && honey.value.trim() !== '') {
+        setStatus('ok', MSG.ok);
+        return;
+      }
+
       var data = new FormData(form);
-      var roleOpt = document.getElementById('f-role').querySelector('option:checked');
-      var intOpt = document.getElementById('f-interest').querySelector('option:checked');
-      var roleLabel = roleOpt ? (roleOpt.getAttribute('data-' + lang) || '') : '';
-      var intLabel = intOpt ? (intOpt.getAttribute('data-' + lang) || '') : '';
+      var val = function (key) { var v = data.get(key); return v == null ? '' : String(v).trim(); };
+      var roleSel = document.getElementById('f-role');
+      var interestSel = document.getElementById('f-interest');
+      var roleLabel = roleSel && roleSel.options[roleSel.selectedIndex] ? roleSel.options[roleSel.selectedIndex].text : '';
+      var interestLabel = interestSel && interestSel.options[interestSel.selectedIndex] ? interestSel.options[interestSel.selectedIndex].text : '';
+      var name = val('name');
+      var company = val('company');
+      var email = val('email');
+      var country = val('country');
+      var message = val('message');
 
-      var name = fieldValue(data, 'name');
-      var company = fieldValue(data, 'company');
-      var country = fieldValue(data, 'country');
-      var message = fieldValue(data, 'message');
+      var subject = 'KORVA Inquiry \u2014 ' + interestLabel + ' \u2014 ' + (company || name);
+      var lines = [
+        'Name: ' + name,
+        'Company: ' + (company || '-'),
+        'Email: ' + email,
+        'Country: ' + country,
+        'Role: ' + roleLabel,
+        'Product interest: ' + interestLabel,
+        '',
+        'Message:',
+        message
+      ];
 
-      var subject, lines;
-      if (lang === 'ko') {
-        subject = 'KORVA 문의 \u2014 ' + intLabel + ' \u2014 ' + (company || name);
-        lines = [
-          '이름: ' + name,
-          '회사: ' + (company || '-'),
-          '국가: ' + country,
-          '역할: ' + roleLabel,
-          '관심 품목: ' + intLabel,
-          '',
-          '메시지:',
-          message
-        ];
-      } else {
-        subject = 'KORVA Inquiry \u2014 ' + intLabel + ' \u2014 ' + (company || name);
-        lines = [
-          'Name: ' + name,
-          'Company: ' + (company || '-'),
-          'Country: ' + country,
-          'Role: ' + roleLabel,
-          'Product interest: ' + intLabel,
-          '',
-          'Message:',
-          message
-        ];
+      if (mailtoAlt) {
+        mailtoAlt.href = 'mailto:' + CONFIG.email
+          + '?cc=' + encodeURIComponent(CONFIG.emailDirect)
+          + '&subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(lines.join('\r\n'));
       }
 
-      var mailto = 'mailto:' + CONFIG.email
-        + '?cc=' + encodeURIComponent(CONFIG.emailDirect)
-        + '&subject=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(lines.join('\r\n'));
+      var payload = {
+        _subject: subject,
+        _replyto: email,
+        _template: 'table',
+        _captcha: 'false',
+        _honey: honey ? honey.value : '',
+        Name: name,
+        Company: company || '-',
+        Email: email,
+        Country: country,
+        Role: roleLabel,
+        'Product interest': interestLabel,
+        Message: message
+      };
 
-      var statusEl = document.getElementById('form-status');
-      if (statusEl) {
-        statusEl.setAttribute('data-state', 'sent');
-        statusEl.textContent = statusMessage(lang);
-      }
-      window.location.href = mailto;
+      if (submitBtn) { submitBtn.disabled = true; }
+      if (submitLabel) { submitLabel.textContent = MSG.sending; }
+      setStatus('', '');
+      if (fallbackEl) { fallbackEl.hidden = true; }
+
+      fetch(CONFIG.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) { return res.json().catch(function () { return { success: 'false' }; }); })
+        .then(function (result) {
+          if (String(result && result.success) === 'true') {
+            form.reset();
+            setStatus('ok', MSG.ok);
+          } else {
+            setStatus('err', MSG.err);
+            if (fallbackEl) { fallbackEl.hidden = false; }
+          }
+        })
+        .catch(function () {
+          setStatus('err', MSG.err);
+          if (fallbackEl) { fallbackEl.hidden = false; }
+        })
+        .then(function () {
+          if (submitBtn) { submitBtn.disabled = false; }
+          if (submitLabel) { submitLabel.textContent = originalLabel; }
+        });
     });
   }
+
+  /* ---------- Copy-to-clipboard buttons (direct email fallback) ---------- */
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) { return false; }
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy') || '';
+      var act = btn.querySelector('.copy-act');
+      var done = function () {
+        btn.classList.add('copied');
+        if (act) {
+          if (!act.getAttribute('data-orig')) { act.setAttribute('data-orig', act.textContent); }
+          act.textContent = 'Copied';
+        }
+        window.setTimeout(function () {
+          btn.classList.remove('copied');
+          if (act) { act.textContent = act.getAttribute('data-orig') || act.textContent; }
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { if (legacyCopy(text)) { done(); } });
+      } else if (legacyCopy(text)) {
+        done();
+      }
+    });
+  });
 
   /* ---------- Reveal on scroll ---------- */
   var revealEls = document.querySelectorAll('.reveal');
