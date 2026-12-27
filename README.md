@@ -12,9 +12,9 @@ Both pages carry `<link rel="canonical">` and the three `hreflang` alternates (`
 
 ## Page structure (both languages)
 
-01 Pillars → 02 High-Margin Non-Food Categories (beauty & aesthetic devices (non-medical), cosmetic packaging & containers, water/shower/outdoor filters, auto aftermarket parts & industrial films (PPF/window/protective), industrial machinery/automation/precision tooling & dental supplies, processed copper (tubes, wires, busbars — no raw cathodes or scrap)) → 03 Product Verticals (K-Beauty & Derma, K-Food & Snacks, K-Outdoor & Lifestyle) → 04 How It Works → 05 Why KORVA → 06 FAQ (4 buyer questions + 4 manufacturer questions, matching the `FAQPage` JSON-LD) → 07 Contact Desk.
+01 Pillars → 02 High-Margin Non-Food Categories (beauty & aesthetic devices (non-medical), cosmetic packaging & containers, water/shower/outdoor filters, auto aftermarket parts & industrial films (PPF/window/protective), industrial machinery/automation/precision tooling & dental supplies, processed copper (tubes, wires, busbars — no raw cathodes or scrap)) → 03 Product Verticals (K-Beauty & Derma, K-Food & Snacks, K-Outdoor & Lifestyle) → 04 How It Works → 05 Why KORVA → 06 FAQ (5 buyer questions + 4 manufacturer questions, matching the `FAQPage` JSON-LD) → 07 Contact Desk.
 
-The inquiry form's **Product interest** dropdown lists the six non-food categories first, then the three original verticals and "Other / multiple".
+The page states that KORVA is open to **all legal B2B categories — two-way export & import sourcing** (including overseas suppliers entering Korea); the six non-food cards are **featured examples**. The inquiry form's **Product interest** dropdown lists the six non-food categories first, then the three original verticals and "Other / Any Legal B2B Category" (KO: "기타 · 전 품목 · 복수 품목").
 
 ## Fixed terms shown on the site
 
