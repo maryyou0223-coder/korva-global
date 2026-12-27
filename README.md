@@ -30,17 +30,21 @@ The page states that KORVA is open to **all legal B2B categories — two-way exp
 
 Hidden fields `utm_source`, `utm_medium`, `utm_campaign`, `referrer`, `landing_page` sit next to `_honey` inside `#inquiry-form`. On page load the inline script reads `utm_*` from the URL query (first-touch values are kept in `sessionStorage` under `korva_track` so moving from `/` to `/ko/` keeps them), falls back to `document.referrer` (host name + `referral`), records `direct` / `none` when there is neither, and fills the hidden inputs. The AJAX payload and the `mailto:` fallback include them as `UTM source`, `UTM medium`, `UTM campaign`, `Referrer`, `Landing page` (Korean labels on `/ko/`). Without JavaScript the native FormSubmit post still works; those hidden fields are simply empty.
 
+## Public email on the site
+
+Every email address shown on either page — contact card, copy button, form note, footer, `mailto:` links and JSON-LD (Organization + ContactPoint) — is the single public address **`korva.trade@outlook.com`**. No other address appears in visible text or schema.
+
 ## Inquiry form (FormSubmit — free, no account, no card)
 
-Both forms post with JavaScript (`fetch`) to the FormSubmit AJAX endpoint and stay on the page:
+Both forms post with JavaScript (`fetch`) to the FormSubmit AJAX endpoint and stay on the page. The delivery mailbox behind FormSubmit is the internal KORVA inbox and is intentionally kept separate from the public address above:
 
 - Endpoint: `https://formsubmit.co/ajax/suinyu.korva@gmail.com`
 - Fields sent: name, company, email, country, role, product interest, message; `_replyto` = the visitor's email so a reply goes straight to them; `_subject`, `_template: table`, `_captcha: false`, `_honey` (hidden honeypot field, bots that fill it are silently ignored).
 - Success: inline message (`Inquiry received…` / `문의가 접수되었습니다…`), form resets.
-- Failure / blocked network: inline error + panel with copy buttons for `korva.trade@outlook.com` and `suinyu.korva@gmail.com` and a `mailto:` fallback link pre-filled with the message.
+- Failure / blocked network: inline error + panel with a copy button for `korva.trade@outlook.com` and a `mailto:` fallback link pre-filled with the message.
 - Without JavaScript the form still posts natively to `https://formsubmit.co/suinyu.korva@gmail.com` (FormSubmit page).
 - **Activation:** the first submission to a new address makes FormSubmit send an "Activate Form" email to `suinyu.korva@gmail.com`. Submissions are only delivered after that link is clicked; until then the AJAX call answers `success: "false"` and the page shows the direct-email fallback. Check the inbox/spam for "Activate Form" if the form stops delivering.
-- FormSubmit keeps submissions on its side for 30 days (per its documentation) and forwards them by email. The page note says the inquiry is delivered by email through FormSubmit and used only to reply.
+- FormSubmit keeps submissions on its side for 30 days (per its documentation) and forwards them by email. The page note says the inquiry is delivered by email to the KORVA trade desk and used only to reply.
 
 ## Changing the email / phone number
 
@@ -48,15 +52,14 @@ Edit the `KORVA_CONFIG` block near the top of the `<script>` at the bottom of **
 
 ```js
 var KORVA_CONFIG = {
-  email: "korva.trade@outlook.com",        // representative · general inquiries
-  emailDirect: "suinyu.korva@gmail.com",   // direct line for Suin Yu, Global Sourcing Lead (form destination)
+  email: "korva.trade@outlook.com",        // single public email · all inquiries (form destination unchanged)
   phoneDisplay: "+82-10-5234-5513",
   phoneTel: "+821052345513",
-  formEndpoint: "https://formsubmit.co/ajax/suinyu.korva@gmail.com"
+  formEndpoint: "https://formsubmit.co/ajax/suinyu.korva@gmail.com"   // delivery mailbox — keep as is
 };
 ```
 
-All `[data-korva-email]`, `[data-korva-email-direct]` and `[data-korva-phone]` displays/links follow these values. When an address changes, also update in each file:
+All `[data-korva-email]` and `[data-korva-phone]` displays/links follow these values. When an address changes, also update in each file:
 
 - `<script type="application/ld+json">` in `<head>`
 - the `<form … action="https://formsubmit.co/…">` attribute, the hidden `_subject` value, the copy buttons (`data-copy`) and the `_honey`/form-note text
@@ -67,7 +70,7 @@ Searching for `korva.trade`, `suinyu.korva` or `+82` finds every spot in both fi
 ## Notes
 
 - No analytics, no cookies, no external scripts other than Google Fonts, the Pretendard CDN and the FormSubmit request made only when the visitor submits the form.
-- No fabricated company registration number, legal entity suffix, office address, staff count, revenue or partner numbers are used. Stated facts: KORVA export sourcing desk, South Korea; two contact emails — representative/general inquiries `korva.trade@outlook.com` and direct contact Suin Yu · Global Sourcing Lead `suinyu.korva@gmail.com`; phone +82-10-5234-5513; $0 sourcing fee and direct factory contracts for buyers; manufacturer terms — no upfront cost, 3% of FOB on successful orders (repeat orders included, until the trade relationship ends); direct contracts/payment between buyer and manufacturer.
+- No fabricated company registration number, legal entity suffix, office address, staff count, revenue or partner numbers are used. Stated facts: KORVA export sourcing desk, South Korea; one public contact email `korva.trade@outlook.com` (the FormSubmit delivery mailbox is internal and not shown on the page); phone +82-10-5234-5513; $0 sourcing fee and direct factory contracts for buyers; manufacturer terms — no upfront cost, 3% of FOB on successful orders (repeat orders included, until the trade relationship ends); direct contracts/payment between buyer and manufacturer.
 
 ## Verification screenshots
 

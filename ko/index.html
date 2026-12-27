@@ -76,7 +76,7 @@
           "@type": "ContactPoint",
           "contactType": "sales",
           "name": "유수인 (Suin Yu), 글로벌 소싱 담당",
-          "email": "suinyu.korva@gmail.com",
+          "email": "korva.trade@outlook.com",
           "telephone": "+82-10-5234-5513",
           "availableLanguage": [
             "Korean",
@@ -1072,12 +1072,8 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
             <span class="c-val">대한민국</span>
           </li>
           <li>
-            <span class="c-label">대표 문의 이메일</span>
+            <span class="c-label">이메일</span>
             <span class="c-val"><a href="mailto:korva.trade@outlook.com" data-korva-email>korva.trade@outlook.com</a></span>
-          </li>
-          <li>
-            <span class="c-label">담당자 직통 &middot; 유수인</span>
-            <span class="c-val"><a href="mailto:suinyu.korva@gmail.com" data-korva-email-direct>suinyu.korva@gmail.com</a></span>
           </li>
           <li>
             <span class="c-label">전화</span>
@@ -1161,13 +1157,12 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
           <p class="fb-title">아래 이메일로 직접 보내 주십시오.</p>
           <div class="copy-row">
             <button type="button" class="copy-btn" data-copy="korva.trade@outlook.com"><span class="copy-val">korva.trade@outlook.com</span><span class="copy-act">복사</span></button>
-            <button type="button" class="copy-btn" data-copy="suinyu.korva@gmail.com"><span class="copy-val">suinyu.korva@gmail.com</span><span class="copy-act">복사</span></button>
           </div>
           <a class="mailto-alt" id="mailto-fallback" href="mailto:korva.trade@outlook.com">이메일 앱으로 보내기 &rarr;</a>
         </div>
 
         <p class="form-note">
-          문의 내용은 FormSubmit을 거쳐 <strong data-korva-email-direct>suinyu.korva@gmail.com</strong>으로 이메일 전달되며, 답변 목적으로만 사용합니다. 이메일 앱을 쓰시려면 <strong data-korva-email>korva.trade@outlook.com</strong>으로 직접 보내 주셔도 됩니다.
+          문의 내용은 이메일로 KORVA 트레이드 데스크에 전달되며, 답변 목적으로만 사용합니다. 이메일 앱을 쓰시려면 <strong data-korva-email>korva.trade@outlook.com</strong>으로 직접 보내 주셔도 됩니다.
         </p>
       </form>
     </div>
@@ -1202,8 +1197,6 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
       <p class="footer-copy">&copy; 2026 KORVA &middot; 대한민국</p>
       <p class="footer-contact">
         <span>대표 문의: <a href="mailto:korva.trade@outlook.com" data-korva-email>korva.trade@outlook.com</a></span>
-        <span class="footer-sep" aria-hidden="true">&middot;</span>
-        <span>담당자 직통(유수인): <a href="mailto:suinyu.korva@gmail.com" data-korva-email-direct>suinyu.korva@gmail.com</a></span>
       </p>
       <p class="footer-legal">수출 소싱 데스크. 모든 계약, 결제, 통관, 선적은 바이어와 제조사가 직접 진행합니다.</p>
     </div>
@@ -1214,16 +1207,14 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
 /* ============================================================================
    KORVA CONFIG (국문 페이지)
    ----------------------------------------------------------------------------
-   - email        : 대표·일반 문의 이메일
-   - emailDirect  : 담당자(유수인) 직통 이메일
-   - formEndpoint : FormSubmit AJAX 주소 (문의 폼)
-   [data-korva-email], [data-korva-email-direct], [data-korva-phone] 표시와
-   링크가 이 값으로 맞춰집니다. 주소를 바꿀 때는 <head>의 JSON-LD, form action,
-   복사 버튼, 폼 안내문도 함께 바꿔 주세요.
+   - email        : KORVA 공개 이메일 (모든 문의)
+   - formEndpoint : FormSubmit AJAX 주소 (문의 폼 전달)
+   [data-korva-email], [data-korva-phone] 표시와 링크가 이 값으로 맞춰집니다.
+   주소를 바꿀 때는 <head>의 JSON-LD, form action, 복사 버튼, 폼 안내문도
+   함께 바꿔 주세요.
    ========================================================================== */
 var KORVA_CONFIG = {
   email: "korva.trade@outlook.com",
-  emailDirect: "suinyu.korva@gmail.com",
   phoneDisplay: "+82-10-5234-5513",
   phoneTel: "+821052345513",
   formEndpoint: "https://formsubmit.co/ajax/suinyu.korva@gmail.com"
@@ -1238,10 +1229,6 @@ var KORVA_CONFIG = {
   document.querySelectorAll('[data-korva-email]').forEach(function (el) {
     if (el.tagName === 'A') { el.href = 'mailto:' + CONFIG.email; el.textContent = CONFIG.email; }
     else { el.textContent = CONFIG.email; }
-  });
-  document.querySelectorAll('[data-korva-email-direct]').forEach(function (el) {
-    if (el.tagName === 'A') { el.href = 'mailto:' + CONFIG.emailDirect; el.textContent = CONFIG.emailDirect; }
-    else { el.textContent = CONFIG.emailDirect; }
   });
   document.querySelectorAll('[data-korva-phone]').forEach(function (el) {
     if (el.tagName === 'A') { el.href = 'tel:' + CONFIG.phoneTel.replace(/[^+\d]/g, ''); el.textContent = CONFIG.phoneDisplay; }
@@ -1405,8 +1392,7 @@ var KORVA_CONFIG = {
 
       if (mailtoAlt) {
         mailtoAlt.href = 'mailto:' + CONFIG.email
-          + '?cc=' + encodeURIComponent(CONFIG.emailDirect)
-          + '&subject=' + encodeURIComponent(subject)
+          + '?subject=' + encodeURIComponent(subject)
           + '&body=' + encodeURIComponent(lines.join('\r\n'));
       }
 

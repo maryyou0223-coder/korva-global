@@ -76,7 +76,7 @@
           "@type": "ContactPoint",
           "contactType": "sales",
           "name": "Suin Yu, Global Sourcing Lead",
-          "email": "suinyu.korva@gmail.com",
+          "email": "korva.trade@outlook.com",
           "telephone": "+82-10-5234-5513",
           "availableLanguage": [
             "English",
@@ -1057,12 +1057,8 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
             <span class="c-val">South Korea</span>
           </li>
           <li>
-            <span class="c-label">Representative &middot; General Inquiries</span>
+            <span class="c-label">Email</span>
             <span class="c-val"><a href="mailto:korva.trade@outlook.com" data-korva-email>korva.trade@outlook.com</a></span>
-          </li>
-          <li>
-            <span class="c-label">Direct &middot; Suin Yu, Global Sourcing Lead</span>
-            <span class="c-val"><a href="mailto:suinyu.korva@gmail.com" data-korva-email-direct>suinyu.korva@gmail.com</a></span>
           </li>
           <li>
             <span class="c-label">Phone</span>
@@ -1146,13 +1142,12 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
           <p class="fb-title">Please email us directly with the copy buttons below, or open your own email app:</p>
           <div class="copy-row">
             <button type="button" class="copy-btn" data-copy="korva.trade@outlook.com"><span class="copy-val">korva.trade@outlook.com</span><span class="copy-act">Copy</span></button>
-            <button type="button" class="copy-btn" data-copy="suinyu.korva@gmail.com"><span class="copy-val">suinyu.korva@gmail.com</span><span class="copy-act">Copy</span></button>
           </div>
           <a class="mailto-alt" id="mailto-fallback" href="mailto:korva.trade@outlook.com">Open in your email app instead &rarr;</a>
         </div>
 
         <p class="form-note">
-          Your inquiry is delivered by email through FormSubmit to <strong data-korva-email-direct>suinyu.korva@gmail.com</strong> and used only to reply to you. Prefer your own email app? Write to <strong data-korva-email>korva.trade@outlook.com</strong> directly.
+          Your inquiry is delivered by email to the KORVA trade desk and used only to reply to you. Prefer your own email app? Write to <strong data-korva-email>korva.trade@outlook.com</strong> directly.
         </p>
       </form>
     </div>
@@ -1187,8 +1182,6 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
       <p class="footer-copy">&copy; 2026 KORVA &middot; South Korea</p>
       <p class="footer-contact">
         <span>General: <a href="mailto:korva.trade@outlook.com" data-korva-email>korva.trade@outlook.com</a></span>
-        <span class="footer-sep" aria-hidden="true">&middot;</span>
-        <span>Direct (Suin Yu): <a href="mailto:suinyu.korva@gmail.com" data-korva-email-direct>suinyu.korva@gmail.com</a></span>
       </p>
       <p class="footer-legal">Export sourcing desk. All contracts, payments, customs, and shipping are executed directly between buyers and manufacturers.</p>
     </div>
@@ -1199,16 +1192,14 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
 /* ============================================================================
    KORVA CONFIG (English page)
    ----------------------------------------------------------------------------
-   - email        : representative · general inquiries
-   - emailDirect  : direct line for Suin Yu, Global Sourcing Lead
-   - formEndpoint : FormSubmit AJAX endpoint (inquiry form)
-   Every [data-korva-email], [data-korva-email-direct] and [data-korva-phone]
-   element follows these values. When the addresses change, also update the
-   JSON-LD in <head>, the form action, the copy buttons and the form note.
+   - email        : the single public KORVA email (all inquiries)
+   - formEndpoint : FormSubmit AJAX endpoint (inquiry form delivery)
+   Every [data-korva-email] and [data-korva-phone] element follows these
+   values. When the address changes, also update the JSON-LD in <head>, the
+   form action, the copy buttons and the form note.
    ========================================================================== */
 var KORVA_CONFIG = {
   email: "korva.trade@outlook.com",
-  emailDirect: "suinyu.korva@gmail.com",
   phoneDisplay: "+82-10-5234-5513",
   phoneTel: "+821052345513",
   formEndpoint: "https://formsubmit.co/ajax/suinyu.korva@gmail.com"
@@ -1223,10 +1214,6 @@ var KORVA_CONFIG = {
   document.querySelectorAll('[data-korva-email]').forEach(function (el) {
     if (el.tagName === 'A') { el.href = 'mailto:' + CONFIG.email; el.textContent = CONFIG.email; }
     else { el.textContent = CONFIG.email; }
-  });
-  document.querySelectorAll('[data-korva-email-direct]').forEach(function (el) {
-    if (el.tagName === 'A') { el.href = 'mailto:' + CONFIG.emailDirect; el.textContent = CONFIG.emailDirect; }
-    else { el.textContent = CONFIG.emailDirect; }
   });
   document.querySelectorAll('[data-korva-phone]').forEach(function (el) {
     if (el.tagName === 'A') { el.href = 'tel:' + CONFIG.phoneTel.replace(/[^+\d]/g, ''); el.textContent = CONFIG.phoneDisplay; }
@@ -1390,8 +1377,7 @@ var KORVA_CONFIG = {
 
       if (mailtoAlt) {
         mailtoAlt.href = 'mailto:' + CONFIG.email
-          + '?cc=' + encodeURIComponent(CONFIG.emailDirect)
-          + '&subject=' + encodeURIComponent(subject)
+          + '?subject=' + encodeURIComponent(subject)
           + '&body=' + encodeURIComponent(lines.join('\r\n'));
       }
 
