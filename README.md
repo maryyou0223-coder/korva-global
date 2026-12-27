@@ -39,11 +39,11 @@ Every email address shown on either page — contact card, copy button, form not
 
 Both forms post with JavaScript (`fetch`) to the FormSubmit AJAX endpoint and stay on the page. The delivery mailbox behind FormSubmit is the internal KORVA inbox and is intentionally kept separate from the public address above:
 
-- Endpoint: `https://formsubmit.co/ajax/suinyu.korva@gmail.com`
+- Endpoint: `https://formsubmit.co/ajax/edf76fd9930272260be7ec1d860d8d78`
 - Fields sent: name, company, email, country, role, product interest, message; `_replyto` = the visitor's email so a reply goes straight to them; `_subject`, `_template: table`, `_captcha: false`, `_honey` (hidden honeypot field, bots that fill it are silently ignored).
 - Success: inline message (`Inquiry received…` / `문의가 접수되었습니다…`), form resets.
 - Failure / blocked network: inline error + panel with a copy button for `korva.trade@outlook.com` and a `mailto:` fallback link pre-filled with the message.
-- Without JavaScript the form still posts natively to `https://formsubmit.co/suinyu.korva@gmail.com` (FormSubmit page).
+- Without JavaScript the form still posts natively to `https://formsubmit.co/edf76fd9930272260be7ec1d860d8d78` (FormSubmit page).
 - **Activation:** the first submission to a new address makes FormSubmit send an "Activate Form" email to `suinyu.korva@gmail.com`. Submissions are only delivered after that link is clicked; until then the AJAX call answers `success: "false"` and the page shows the direct-email fallback. Check the inbox/spam for "Activate Form" if the form stops delivering.
 - FormSubmit keeps submissions on its side for 30 days (per its documentation) and forwards them by email. The page note says the inquiry is delivered by email to the KORVA trade desk and used only to reply.
 
@@ -56,7 +56,7 @@ var KORVA_CONFIG = {
   email: "korva.trade@outlook.com",        // single public email · all inquiries (form destination unchanged)
   phoneDisplay: "+82-10-5234-5513",
   phoneTel: "+821052345513",
-  formEndpoint: "https://formsubmit.co/ajax/suinyu.korva@gmail.com"   // delivery mailbox — keep as is
+  formEndpoint: "https://formsubmit.co/ajax/edf76fd9930272260be7ec1d860d8d78"   // delivery mailbox — keep as is
 };
 ```
 
