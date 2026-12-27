@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://maryyou0223-coder.github.io/korva-global/sitemap.xml
+Sitemap: https://korvaglobal.com/sitemap.xml

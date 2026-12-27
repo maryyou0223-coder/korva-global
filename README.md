@@ -2,9 +2,10 @@
 
 Static website for **KORVA**, a South Korea-based export sourcing desk. English and Korean are now two separate files (no client-side language toggle), so search engines, link previews, and AI crawlers read one language per URL.
 
-- **English (default):** https://maryyou0223-coder.github.io/korva-global/ → `index.html`
-- **Korean:** https://maryyou0223-coder.github.io/korva-global/ko/ → `ko/index.html`
-- **Old Korean links (`?lang=ko`):** https://maryyou0223-coder.github.io/korva-global/?lang=ko redirects straight to `/ko/` (hash kept), so links already sent in Korean emails keep working.
+- **English (default):** https://korvaglobal.com/ → `index.html`
+- **Korean:** https://korvaglobal.com/ko/ → `ko/index.html`
+- **Old Korean links (`?lang=ko`):** https://korvaglobal.com/?lang=ko redirects straight to `/ko/` (hash kept), so links already sent in Korean emails keep working.
+- **Custom domain:** https://korvaglobal.com (GitHub Pages custom domain via the repo-root `CNAME` file; the previous `github.io` address redirects to this domain)
 - **Repository:** https://github.com/maryyou0223-coder/korva-global (public, GitHub Pages from `main` / root)
 - **Deployed files:** `index.html` (EN), `ko/index.html` (KO), `favicon.svg`, `assets/og-korva-en.png`, `assets/og-korva-ko.png` (1200×630 share cards), `robots.txt`, `sitemap.xml`
 
@@ -23,7 +24,7 @@ The page states that KORVA is open to **all legal B2B categories — two-way exp
 
 ## Crawl files
 
-- `robots.txt`: `Allow: /` + `Sitemap: https://maryyou0223-coder.github.io/korva-global/sitemap.xml`
+- `robots.txt`: `Allow: /` + `Sitemap: https://korvaglobal.com/sitemap.xml`
 - `sitemap.xml`: `/` and `/ko/` with `lastmod`, `changefreq`, and `xhtml:link` hreflang alternates (`en`, `ko`, `x-default`).
 
 ## Inbound attribution (UTM / referrer) on the inquiry form
