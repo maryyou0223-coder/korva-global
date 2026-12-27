@@ -6,9 +6,29 @@ Static website for **KORVA**, a South Korea-based export sourcing desk. English 
 - **Korean:** https://maryyou0223-coder.github.io/korva-global/ko/ → `ko/index.html`
 - **Old Korean links (`?lang=ko`):** https://maryyou0223-coder.github.io/korva-global/?lang=ko redirects straight to `/ko/` (hash kept), so links already sent in Korean emails keep working.
 - **Repository:** https://github.com/maryyou0223-coder/korva-global (public, GitHub Pages from `main` / root)
-- **Deployed files:** `index.html` (EN), `ko/index.html` (KO), `favicon.svg`
+- **Deployed files:** `index.html` (EN), `ko/index.html` (KO), `favicon.svg`, `assets/og-korva-en.png`, `assets/og-korva-ko.png` (1200×630 share cards), `robots.txt`, `sitemap.xml`
 
-Both pages carry `<link rel="canonical">` and the three `hreflang` alternates (`en`, `ko`, `x-default`), plus language-specific `<title>`, description, Open Graph and Twitter tags and JSON-LD. The language switch in the header is a plain link: `한국어` → `./ko/` on the English page, `EN` → `../` on the Korean page.
+Both pages carry `<link rel="canonical">` and the three `hreflang` alternates (`en`, `ko`, `x-default`), plus language-specific `<title>`, description, keywords, Open Graph and Twitter (`summary_large_image`) tags with a 1200×630 share image, and JSON-LD (`@graph`: `Organization` + `Service` + `FAQPage`). The language switch in the header is a plain link: `한국어` → `./ko/` on the English page, `EN` → `../` on the Korean page; when the page is opened with a query string (e.g. `?utm_source=linkedin`), the switch keeps it.
+
+## Page structure (both languages)
+
+01 Pillars → 02 High-Margin Non-Food Categories (beauty & aesthetic devices (non-medical), cosmetic packaging & containers, water/shower/outdoor filters, auto aftermarket parts & industrial films (PPF/window/protective), industrial machinery/automation/precision tooling & dental supplies, processed copper (tubes, wires, busbars — no raw cathodes or scrap)) → 03 Product Verticals (K-Beauty & Derma, K-Food & Snacks, K-Outdoor & Lifestyle) → 04 How It Works → 05 Why KORVA → 06 FAQ (4 buyer questions + 4 manufacturer questions, matching the `FAQPage` JSON-LD) → 07 Contact Desk.
+
+The inquiry form's **Product interest** dropdown lists the six non-food categories first, then the three original verticals and "Other / multiple".
+
+## Fixed terms shown on the site
+
+- Global buyers: **$0 sourcing fee · Direct factory contracts**.
+- Korean manufacturers: **초기 비용 0원 · 성사 시 FOB 3% (재주문 포함, 거래 종료 시까지)** — English: no upfront cost, 3% of FOB on successful orders, repeat orders included, until the trade relationship ends. No other rates or "negotiable" wording appear on either page.
+
+## Crawl files
+
+- `robots.txt`: `Allow: /` + `Sitemap: https://maryyou0223-coder.github.io/korva-global/sitemap.xml`
+- `sitemap.xml`: `/` and `/ko/` with `lastmod`, `changefreq`, and `xhtml:link` hreflang alternates (`en`, `ko`, `x-default`).
+
+## Inbound attribution (UTM / referrer) on the inquiry form
+
+Hidden fields `utm_source`, `utm_medium`, `utm_campaign`, `referrer`, `landing_page` sit next to `_honey` inside `#inquiry-form`. On page load the inline script reads `utm_*` from the URL query (first-touch values are kept in `sessionStorage` under `korva_track` so moving from `/` to `/ko/` keeps them), falls back to `document.referrer` (host name + `referral`), records `direct` / `none` when there is neither, and fills the hidden inputs. The AJAX payload and the `mailto:` fallback include them as `UTM source`, `UTM medium`, `UTM campaign`, `Referrer`, `Landing page` (Korean labels on `/ko/`). Without JavaScript the native FormSubmit post still works; those hidden fields are simply empty.
 
 ## Inquiry form (FormSubmit — free, no account, no card)
 
@@ -47,7 +67,7 @@ Searching for `korva.trade`, `suinyu.korva` or `+82` finds every spot in both fi
 ## Notes
 
 - No analytics, no cookies, no external scripts other than Google Fonts, the Pretendard CDN and the FormSubmit request made only when the visitor submits the form.
-- No fabricated company registration number, legal entity suffix, office address, staff count, revenue or partner numbers are used. Stated facts: KORVA export sourcing desk, South Korea; two contact emails — representative/general inquiries `korva.trade@outlook.com` and direct contact Suin Yu · Global Sourcing Lead `suinyu.korva@gmail.com`; phone +82-10-5234-5513; zero sourcing fee for buyers (manufacturer referral commission); direct contracts/payment between buyer and manufacturer.
+- No fabricated company registration number, legal entity suffix, office address, staff count, revenue or partner numbers are used. Stated facts: KORVA export sourcing desk, South Korea; two contact emails — representative/general inquiries `korva.trade@outlook.com` and direct contact Suin Yu · Global Sourcing Lead `suinyu.korva@gmail.com`; phone +82-10-5234-5513; $0 sourcing fee and direct factory contracts for buyers; manufacturer terms — no upfront cost, 3% of FOB on successful orders (repeat orders included, until the trade relationship ends); direct contracts/payment between buyer and manufacturer.
 
 ## Verification screenshots
 

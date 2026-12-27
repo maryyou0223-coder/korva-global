@@ -7,13 +7,18 @@
   /* Back-compat: Korean links already sent as /?lang=ko go straight to /ko/ */
   (function () {
     if (/[?&]lang=ko(?:&|#|$)/i.test(location.search)) {
-      location.replace('./ko/' + location.hash);
+      var p = new URLSearchParams(location.search);
+      p.delete('lang');
+      var q = p.toString();
+      location.replace('./ko/' + (q ? '?' + q : '') + location.hash);
     }
   })();
 </script>
-<title>KORVA — Global Trade &amp; Sourcing | K-Beauty, K-Food &amp; K-Outdoor</title>
-<meta name="description" content="KORVA is a South Korea-based export sourcing desk connecting global distributors directly with verified Korean manufacturers. Zero sourcing fee for buyers.">
+<title>KORVA — Korean Export Sourcing Desk | High-Margin Non-Food &amp; K-Beauty</title>
+<meta name="description" content="KORVA connects global buyers directly with verified Korean manufacturers: beauty devices, cosmetic packaging, filters, auto parts and films, industrial machinery, dental supplies and processed copper. $0 sourcing fee for buyers.">
+<meta name="keywords" content="Korean sourcing agent, Korea export sourcing desk, Korean manufacturer sourcing, Korean sourcing consultant, high-margin non-food Korea, beauty and aesthetic devices Korea non-medical, Korean beauty device manufacturer, cosmetic packaging containers Korea, Korean cosmetic packaging supplier, water filter manufacturer Korea, shower filter Korea, camping water filter Korea, PPF film Korea, window tint film Korea, Korean auto parts supplier, industrial protective film Korea, industrial machinery Korea, automation parts Korea, precision tooling Korea, dental supplies Korea, processed copper tubes wires busbars Korea, K-beauty OEM Korea, K-food exporter Korea, direct factory contracts Korea">
 <meta name="author" content="KORVA">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0A1120">
 <meta name="referrer" content="origin">
 <link rel="canonical" href="https://maryyou0223-coder.github.io/korva-global/">
@@ -23,13 +28,20 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KORVA">
 <meta property="og:url" content="https://maryyou0223-coder.github.io/korva-global/">
-<meta property="og:title" content="KORVA — Global Trade &amp; Sourcing">
-<meta property="og:description" content="Connecting global distributors directly with verified Korean manufacturers.">
+<meta property="og:title" content="KORVA — Korean Export Sourcing Desk | High-Margin Non-Food &amp; K-Beauty">
+<meta property="og:description" content="Direct factory contracts with verified Korean manufacturers: beauty devices, cosmetic packaging, filters, auto parts, industrial parts and processed copper. $0 sourcing fee for buyers.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="KORVA — Global Trade &amp; Sourcing">
-<meta name="twitter:description" content="Connecting global distributors directly with verified Korean manufacturers.">
+<meta property="og:image" content="https://maryyou0223-coder.github.io/korva-global/assets/og-korva-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KORVA — Korean export sourcing desk for high-margin non-food categories. $0 buyer fee.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KORVA — Korean Export Sourcing Desk">
+<meta name="twitter:description" content="Beauty devices, cosmetic packaging, filters, auto parts and films, industrial and dental supplies, processed copper — direct from Korean manufacturers.">
+<meta name="twitter:image" content="https://maryyou0223-coder.github.io/korva-global/assets/og-korva-en.png">
+<meta name="twitter:image:alt" content="KORVA — Korean export sourcing desk for high-margin non-food categories. $0 buyer fee.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,21 +50,133 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "KORVA",
-  "url": "https://maryyou0223-coder.github.io/korva-global/",
-  "description": "South Korea-based export sourcing desk connecting global distributors with verified Korean manufacturers.",
-  "email": "korva.trade@outlook.com",
-  "telephone": "+82-10-5234-5513",
-  "address": { "@type": "PostalAddress", "addressCountry": "KR" },
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "name": "Suin Yu",
-    "jobTitle": "Global Sourcing Lead",
-    "email": "suinyu.korva@gmail.com",
-    "telephone": "+82-10-5234-5513",
-    "availableLanguage": ["English", "Korean"]
-  }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://maryyou0223-coder.github.io/korva-global/#organization",
+      "name": "KORVA",
+      "alternateName": "KORVA Global Trade & Sourcing",
+      "url": "https://maryyou0223-coder.github.io/korva-global/",
+      "logo": "https://maryyou0223-coder.github.io/korva-global/favicon.svg",
+      "image": "https://maryyou0223-coder.github.io/korva-global/assets/og-korva-en.png",
+      "description": "South Korea-based export sourcing desk connecting global distributors directly with verified Korean manufacturers.",
+      "email": "korva.trade@outlook.com",
+      "telephone": "+82-10-5234-5513",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "KR"
+      },
+      "areaServed": "Worldwide",
+      "knowsLanguage": [
+        "en",
+        "ko"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "name": "Suin Yu, Global Sourcing Lead",
+          "email": "suinyu.korva@gmail.com",
+          "telephone": "+82-10-5234-5513",
+          "availableLanguage": [
+            "English",
+            "Korean"
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://maryyou0223-coder.github.io/korva-global/#service",
+      "name": "Korean Export Sourcing Desk",
+      "serviceType": "Export sourcing, Korean manufacturer matching and bilingual trade support",
+      "provider": {
+        "@id": "https://maryyou0223-coder.github.io/korva-global/#organization"
+      },
+      "areaServed": "Worldwide",
+      "availableLanguage": [
+        "English",
+        "Korean"
+      ],
+      "description": "KORVA matches global buyers with verified Korean manufacturers in high-margin non-food categories — beauty and aesthetic devices (non-medical), cosmetic packaging and containers, water, shower and outdoor filters, auto aftermarket parts and industrial films (PPF/window/protective), industrial machinery, automation, precision tooling and dental supplies, and processed copper (tubes, wires, busbars — no raw cathodes or scrap) — as well as K-beauty, K-food and K-outdoor products.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Buyers pay a $0 sourcing fee and contract directly with the factory. Manufacturers pay no upfront cost and 3% of FOB only on successful orders — repeat orders included, until the trade relationship ends."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://maryyou0223-coder.github.io/korva-global/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does KORVA work as a Korean sourcing agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send your product brief — category, target price, quantity, and destination market. KORVA matches it against verified Korean manufacturers, presents a shortlist with MOQ, certifications, sample terms, and export experience, and introduces you directly once you approve. You then contract, pay, and ship directly with the manufacturer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost to source from Korea through KORVA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing for buyers. KORVA charges a $0 sourcing fee, and you pay the manufacturer directly at factory price. Our commission is paid by the manufacturer: no upfront cost, 3% of FOB on successful orders, repeat orders included, until the trade relationship ends."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can KORVA source non-food products such as beauty devices, cosmetic packaging, water filters, auto parts, industrial machinery, dental supplies, or processed copper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Our focus is high-margin, non-food categories: beauty and aesthetic devices (non-medical), cosmetic packaging and containers, water, shower and outdoor filters, auto aftermarket parts and industrial films (PPF/window/protective), industrial machinery, automation, precision tooling and dental supplies, and processed copper (tubes, wires, busbars — no raw cathodes or scrap). K-beauty, K-food and K-outdoor products are sourced as well."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the minimum order quantity (MOQ), and can I request samples?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MOQ and sample terms depend on the manufacturer and category — Korean factories usually set MOQs per SKU or per production run. KORVA confirms MOQ, sample cost, and lead time for each shortlisted manufacturer before you commit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can a Korean manufacturer reach export buyers without an export department?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KORVA presents your products to overseas distributors and buyers in clear English, screens buyer requirements first, and handles communication and follow-up in Korean and English — so you gain export opportunities without a trade-show booth, an export department, or an English website."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does KORVA charge Korean manufacturers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No upfront cost. KORVA is paid 3% of FOB only when an order is successfully placed — repeat orders included, until the trade relationship ends. There is no listing fee, no subscription, and no charge when no order is placed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does KORVA get involved in the contract, payment, or shipment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You contract, invoice, and receive payment directly from the buyer. KORVA introduces the buyer, supports communication and documentation, and never handles your money."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Korean manufacturers does KORVA work with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KORVA works with Korean manufacturers that make export-ready products — including OEM/ODM factories in beauty and aesthetic devices (non-medical), cosmetic packaging and containers, filters, auto parts and industrial films, industrial machinery, precision tooling, dental supplies, and processed copper (tubes, wires, busbars — no raw cathodes or scrap). If your factory makes products in these areas, send a short product summary to start."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <style>
@@ -108,8 +232,8 @@ button{font:inherit;cursor:pointer}
 .brand-text{display:flex;flex-direction:column;line-height:1}
 .brand-name{font-family:var(--font-display);font-weight:800;font-size:18.5px;letter-spacing:.27em;display:inline-block}
 .brand-sub{font-family:var(--font-display);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);margin-top:5px;font-weight:600;white-space:nowrap}
-.nav{display:flex;align-items:center;gap:30px}
-.nav a{position:relative;text-decoration:none;font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(226,232,240,.72);padding:7px 0;transition:color .2s}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{position:relative;text-decoration:none;font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:rgba(226,232,240,.72);padding:7px 0;white-space:nowrap;transition:color .2s}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .nav a:hover{color:#fff}
 .nav a:hover::after{transform:scaleX(1)}
@@ -372,6 +496,24 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
 .copy-btn.copied .copy-act{color:#15803D}
 .mailto-alt{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--navy-900);text-decoration:underline;text-decoration-color:rgba(197,160,89,.8);text-underline-offset:3px}
 .mailto-alt:hover{color:var(--gold-deep)}
+
+/* ---------- 02 High-margin non-food categories ---------- */
+.vertical-note a{color:var(--navy-900);text-decoration:underline;text-decoration-color:rgba(197,160,89,.8);text-underline-offset:3px}
+.section-alt .step-num{box-shadow:0 0 0 6px var(--off)}
+
+/* ---------- 06 FAQ ---------- */
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.faq-col-title{font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:18px}
+.faq-item{background:#fff;border:1px solid rgba(15,23,42,.1);border-radius:3px;margin-bottom:12px}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 20px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-q{font-family:var(--font-display);font-size:1.02rem;font-weight:700;line-height:1.45;letter-spacing:-.01em;color:var(--navy-900)}
+.faq-item summary::after{content:"+";flex:none;font-family:var(--font-display);font-size:1.3rem;font-weight:600;line-height:1.15;color:var(--gold-deep)}
+.faq-item[open] summary::after{content:"\2212"}
+.faq-item[open] summary{padding-bottom:10px}
+.faq-a{padding:0 20px 18px;font-size:14.8px;line-height:1.78;color:var(--slate)}
+@media (max-width:900px){.faq-grid{grid-template-columns:1fr;gap:34px}}
+@media (max-width:640px){.faq-item summary{padding:16px}.faq-a{padding:0 16px 16px}}
 </style>
 </head>
 <body>
@@ -395,9 +537,11 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
 
     <nav class="nav" id="site-nav" aria-label="Primary">
       <a href="#pillars">Pillars</a>
+      <a href="#categories">Categories</a>
       <a href="#verticals">Verticals</a>
       <a href="#process">Process</a>
       <a href="#why">Why KORVA</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
 
@@ -436,8 +580,9 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
         </a>
       </div>
       <ul class="hero-points">
-        <li>Zero sourcing fee for buyers</li>
+        <li>$0 sourcing fee for buyers</li>
         <li>Direct factory contracts</li>
+        <li>Manufacturers: no upfront cost &middot; 3% of FOB on success</li>
         <li>English &middot; Korean</li>
       </ul>
     </div>
@@ -460,11 +605,15 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
         </div>
         <div>
           <dt>Focus</dt>
-          <dd><span class="nb">K-Beauty &amp; Derma</span> &middot; <span class="nb">K-Food &amp; Snacks</span> &middot; <span class="nb">K-Outdoor &amp; Lifestyle</span></dd>
+          <dd><span class="nb">Beauty &amp; Aesthetic Devices</span> &middot; <span class="nb">Cosmetic Packaging</span> &middot; <span class="nb">Water &amp; Outdoor Filters</span> &middot; <span class="nb">Auto Parts &amp; Films</span> &middot; <span class="nb">Industrial &amp; Dental Supplies</span> &middot; <span class="nb">Processed Copper</span> &middot; <span class="nb">K-Beauty &amp; K-Food</span></dd>
         </div>
         <div>
           <dt>Buyer fee</dt>
-          <dd class="fee">Zero &mdash; funded by manufacturer commission</dd>
+          <dd class="fee">$0 sourcing fee &middot; Direct factory contracts</dd>
+        </div>
+        <div>
+          <dt>Manufacturer</dt>
+          <dd>No upfront cost &middot; 3% of FOB on successful orders (repeat orders included, until the trade ends)</dd>
         </div>
       </dl>
     </aside>
@@ -472,9 +621,13 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
 
   <div class="hero-strip">
     <div class="container strip-inner" aria-hidden="true">
-      <span class="strip-item">K-Beauty &amp; Derma</span>
-      <span class="strip-item">K-Food &amp; Snacks</span>
-      <span class="strip-item">K-Outdoor &amp; Lifestyle</span>
+      <span class="strip-item">Beauty Devices (Non-Medical)</span>
+      <span class="strip-item">Cosmetic Packaging</span>
+      <span class="strip-item">Water &amp; Outdoor Filters</span>
+      <span class="strip-item">Auto Parts &amp; Industrial Films</span>
+      <span class="strip-item">Machinery &amp; Dental Supplies</span>
+      <span class="strip-item">Processed Copper</span>
+      <span class="strip-item">K-Beauty &middot; K-Food</span>
     </div>
   </div>
 </section>
@@ -499,7 +652,7 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
           </svg>
         </div>
         <h3>Zero Sourcing Fee for Buyers</h3>
-        <p>Working with KORVA costs the buyer nothing. Our fee is a referral commission paid by the manufacturer, agreed in advance before any introduction is made.</p>
+        <p>Working with KORVA costs the buyer nothing: $0 sourcing fee and direct factory contracts. Our commission is paid by the manufacturer &mdash; no upfront cost, 3% of FOB on successful orders, repeat orders included, until the trade relationship ends.</p>
       </article>
 
       <article class="pillar reveal">
@@ -527,11 +680,114 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
   </div>
 </section>
 
-<!-- ============================== 02 PRODUCT VERTICALS ============================== -->
-<section class="section section-alt verticals" id="verticals" aria-labelledby="verticals-title">
+<!-- ============================== 02 HIGH-MARGIN NON-FOOD CATEGORIES ============================== -->
+<section class="section section-alt categories" id="categories" aria-labelledby="categories-title">
   <div class="container">
     <header class="sec-head reveal">
-      <p class="sec-label"><span class="sec-num">02</span><span class="sec-rule" aria-hidden="true"></span>Product Verticals</p>
+      <p class="sec-label"><span class="sec-num">02</span><span class="sec-rule" aria-hidden="true"></span>High-Margin Non-Food</p>
+      <div class="sec-head-grid">
+        <h2 id="categories-title">High-margin, non-food categories &mdash; sourced direct from Korean manufacturers.</h2>
+        <p class="sec-sub">Less inspection and certification friction than food, and higher value per shipment. Every item is matched to a Korean factory and introduced directly &mdash; $0 sourcing fee for buyers, direct factory contracts.</p>
+      </div>
+    </header>
+
+    <div class="vertical-grid">
+      <article class="vertical reveal">
+        <div class="v-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 15 9"/><path d="m14 4 1.2 2.6L18 8l-2.8 1.4L14 12l-1.2-2.6L10 8l2.8-1.4L14 4Z"/></svg>
+        </div>
+        <h3>Beauty &amp; Aesthetic Devices (Non-Medical)</h3>
+        <p>Home-care beauty devices, aesthetic and salon equipment, LED and galvanic devices &mdash; non-medical grade, from Korean OEM/ODM manufacturers.</p>
+        <ul class="tags">
+          <li>Home-care devices</li>
+          <li>Aesthetic &amp; salon</li>
+          <li>LED devices</li>
+          <li>OEM / ODM</li>
+        </ul>
+      </article>
+
+      <article class="vertical reveal">
+        <div class="v-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="12" height="10" rx="2"/><rect x="8" y="6" width="8" height="4" rx="1"/><path d="M10 14.5h4"/></svg>
+        </div>
+        <h3>Cosmetic Packaging &amp; Containers</h3>
+        <p>Airless bottles, jars, tubes, compacts, droppers and secondary packaging for K-beauty brands &mdash; stock sizes and custom moulds.</p>
+        <ul class="tags">
+          <li>Airless</li>
+          <li>Jars &amp; tubes</li>
+          <li>Compacts</li>
+          <li>Custom moulds</li>
+        </ul>
+      </article>
+
+      <article class="vertical reveal">
+        <div class="v-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.2 4 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0c0-3.4 2.3-6 5.5-10Z"/><path d="M9.5 14.2a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+        </div>
+        <h3>Water, Shower &amp; Outdoor Filters</h3>
+        <p>Shower filters, faucet and under-sink water filters, portable and camping water filters, and replacement cartridges.</p>
+        <ul class="tags">
+          <li>Shower</li>
+          <li>Faucet</li>
+          <li>Camping</li>
+          <li>Cartridges</li>
+        </ul>
+      </article>
+
+      <article class="vertical reveal">
+        <div class="v-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+        </div>
+        <h3>Auto Aftermarket Parts &amp; Industrial Films (PPF/Window/Protective)</h3>
+        <p>Paint protection film (PPF), window tint and protective films, plus auto aftermarket parts and accessories for distributors and installers.</p>
+        <ul class="tags">
+          <li>PPF</li>
+          <li>Window film</li>
+          <li>Protective film</li>
+          <li>Auto parts</li>
+        </ul>
+      </article>
+
+      <article class="vertical reveal">
+        <div class="v-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>
+        </div>
+        <h3>Industrial Machinery, Automation, Precision Tooling &amp; Dental Supplies</h3>
+        <p>Automation components, precision tooling and moulds, industrial equipment, and dental consumables and supplies.</p>
+        <ul class="tags">
+          <li>Automation</li>
+          <li>Precision tooling</li>
+          <li>Machinery</li>
+          <li>Dental supplies</li>
+        </ul>
+      </article>
+
+      <article class="vertical reveal">
+        <div class="v-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="11" width="16" height="3" rx="1"/><rect x="4" y="16" width="16" height="3" rx="1"/></svg>
+        </div>
+        <h3>Processed Copper (Tubes, Wires, Busbars &mdash; no raw cathodes or scrap)</h3>
+        <p>Processed copper products &mdash; copper tubes, wires and busbars &mdash; supplied to your specification.</p>
+        <ul class="tags">
+          <li>Tubes</li>
+          <li>Wires</li>
+          <li>Busbars</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="vertical-note reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <span>K-Beauty, K-Food and K-Outdoor lines are sourced as well &mdash; see <a href="#verticals">Product Verticals</a> below.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============================== 03 PRODUCT VERTICALS ============================== -->
+<section class="section verticals" id="verticals" aria-labelledby="verticals-title">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="sec-label"><span class="sec-num">03</span><span class="sec-rule" aria-hidden="true"></span>Product Verticals</p>
       <div class="sec-head-grid">
         <h2 id="verticals-title">Three categories. One trusted desk in Korea.</h2>
         <p class="sec-sub">We focus on where Korean manufacturers are genuinely competitive &mdash; and we tell you plainly when they are not.</p>
@@ -590,16 +846,16 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
 
     <p class="vertical-note reveal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-      <span>Looking for something outside these three categories? If it is made in Korea, send us the details &mdash; we will tell you honestly whether we can source it.</span>
+      <span>Looking for something outside these categories? If it is made in Korea, send us the details &mdash; we will tell you honestly whether we can source it.</span>
     </p>
   </div>
 </section>
 
-<!-- ============================== 03 HOW IT WORKS ============================== -->
-<section class="section process" id="process" aria-labelledby="process-title">
+<!-- ============================== 04 HOW IT WORKS ============================== -->
+<section class="section section-alt process" id="process" aria-labelledby="process-title">
   <div class="container">
     <header class="sec-head reveal">
-      <p class="sec-label"><span class="sec-num">03</span><span class="sec-rule" aria-hidden="true"></span>How It Works</p>
+      <p class="sec-label"><span class="sec-num">04</span><span class="sec-rule" aria-hidden="true"></span>How It Works</p>
       <div class="sec-head-grid">
         <h2 id="process-title">From first inquiry to direct shipment &mdash; four clear steps.</h2>
         <p class="sec-sub">No guesswork, no silent markups, no chasing through layers of agents.</p>
@@ -631,11 +887,11 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
   </div>
 </section>
 
-<!-- ============================== 04 WHY KORVA ============================== -->
+<!-- ============================== 05 WHY KORVA ============================== -->
 <section class="section section-dark why" id="why" aria-labelledby="why-title">
   <div class="container">
     <header class="sec-head reveal">
-      <p class="sec-label"><span class="sec-num">04</span><span class="sec-rule" aria-hidden="true"></span>Why KORVA</p>
+      <p class="sec-label"><span class="sec-num">05</span><span class="sec-rule" aria-hidden="true"></span>Why KORVA</p>
       <div class="sec-head-grid">
         <h2 id="why-title">One desk, two sides &mdash; each treated fairly.</h2>
         <p class="sec-sub">KORVA takes no side against the other. Buyers get a clear, direct route into Korea. Manufacturers get export-ready demand without building an export department.</p>
@@ -656,7 +912,7 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
         <ul class="check-list">
           <li>
             <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
-            <span>A Korean desk that speaks both your language and the factory&rsquo;s &mdash; without agents stacking fees at every step.</span>
+            <span>$0 sourcing fee for buyers and direct factory contracts &mdash; you pay the manufacturer directly, at the price you agree with them.</span>
           </li>
           <li>
             <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
@@ -686,7 +942,7 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
         <ul class="check-list">
           <li>
             <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
-            <span>Your products presented to overseas distributors in clear English, with your terms kept intact.</span>
+            <span>Simple, fixed terms: no upfront cost, and 3% of FOB only when an order is successfully placed &mdash; repeat orders included, until the trade relationship ends.</span>
           </li>
           <li>
             <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.4 10.2 2.4 2.4 4.8-5"/></svg>
@@ -706,11 +962,66 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
   </div>
 </section>
 
-<!-- ============================== 05 CONTACT DESK ============================== -->
+<!-- ============================== 06 FAQ ============================== -->
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="sec-label"><span class="sec-num">06</span><span class="sec-rule" aria-hidden="true"></span>FAQ</p>
+      <div class="sec-head-grid">
+        <h2 id="faq-title">Questions buyers and Korean manufacturers ask first.</h2>
+        <p class="sec-sub">Short, direct answers on fees, scope, MOQ, and how the direct introduction works.</p>
+      </div>
+    </header>
+
+    <div class="faq-grid">
+      <div class="faq-col reveal">
+        <h3 class="faq-col-title">For Global Buyers</h3>
+        <details class="faq-item" open>
+          <summary><h4 class="faq-q">How does KORVA work as a Korean sourcing agent?</h4></summary>
+          <p class="faq-a">Send your product brief — category, target price, quantity, and destination market. KORVA matches it against verified Korean manufacturers, presents a shortlist with MOQ, certifications, sample terms, and export experience, and introduces you directly once you approve. You then contract, pay, and ship directly with the manufacturer.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4 class="faq-q">How much does it cost to source from Korea through KORVA?</h4></summary>
+          <p class="faq-a">Nothing for buyers. KORVA charges a $0 sourcing fee, and you pay the manufacturer directly at factory price. Our commission is paid by the manufacturer: no upfront cost, 3% of FOB on successful orders, repeat orders included, until the trade relationship ends.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4 class="faq-q">Can KORVA source non-food products such as beauty devices, cosmetic packaging, water filters, auto parts, industrial machinery, dental supplies, or processed copper?</h4></summary>
+          <p class="faq-a">Yes. Our focus is high-margin, non-food categories: beauty and aesthetic devices (non-medical), cosmetic packaging and containers, water, shower and outdoor filters, auto aftermarket parts and industrial films (PPF/window/protective), industrial machinery, automation, precision tooling and dental supplies, and processed copper (tubes, wires, busbars — no raw cathodes or scrap). K-beauty, K-food and K-outdoor products are sourced as well.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4 class="faq-q">What is the minimum order quantity (MOQ), and can I request samples?</h4></summary>
+          <p class="faq-a">MOQ and sample terms depend on the manufacturer and category — Korean factories usually set MOQs per SKU or per production run. KORVA confirms MOQ, sample cost, and lead time for each shortlisted manufacturer before you commit.</p>
+        </details>
+      </div>
+
+      <div class="faq-col reveal">
+        <h3 class="faq-col-title">For Korean Manufacturers</h3>
+        <details class="faq-item" open>
+          <summary><h4 class="faq-q">How can a Korean manufacturer reach export buyers without an export department?</h4></summary>
+          <p class="faq-a">KORVA presents your products to overseas distributors and buyers in clear English, screens buyer requirements first, and handles communication and follow-up in Korean and English — so you gain export opportunities without a trade-show booth, an export department, or an English website.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4 class="faq-q">What does KORVA charge Korean manufacturers?</h4></summary>
+          <p class="faq-a">No upfront cost. KORVA is paid 3% of FOB only when an order is successfully placed — repeat orders included, until the trade relationship ends. There is no listing fee, no subscription, and no charge when no order is placed.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4 class="faq-q">Does KORVA get involved in the contract, payment, or shipment?</h4></summary>
+          <p class="faq-a">No. You contract, invoice, and receive payment directly from the buyer. KORVA introduces the buyer, supports communication and documentation, and never handles your money.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4 class="faq-q">Which Korean manufacturers does KORVA work with?</h4></summary>
+          <p class="faq-a">KORVA works with Korean manufacturers that make export-ready products — including OEM/ODM factories in beauty and aesthetic devices (non-medical), cosmetic packaging and containers, filters, auto parts and industrial films, industrial machinery, precision tooling, dental supplies, and processed copper (tubes, wires, busbars — no raw cathodes or scrap). If your factory makes products in these areas, send a short product summary to start.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 07 CONTACT DESK ============================== -->
 <section class="section section-alt contact" id="contact" aria-labelledby="contact-title">
   <div class="container">
     <header class="sec-head reveal">
-      <p class="sec-label"><span class="sec-num">05</span><span class="sec-rule" aria-hidden="true"></span>Contact Desk</p>
+      <p class="sec-label"><span class="sec-num">07</span><span class="sec-rule" aria-hidden="true"></span>Contact Desk</p>
       <div class="sec-head-grid">
         <h2 id="contact-title">Tell us what you need sourced &mdash; or what you make.</h2>
         <p class="sec-sub">Send a short message with your product, volume, and market. We reply in English or Korean.</p>
@@ -748,6 +1059,11 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
         <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="utm_source" id="f-utm-source" value="">
+        <input type="hidden" name="utm_medium" id="f-utm-medium" value="">
+        <input type="hidden" name="utm_campaign" id="f-utm-campaign" value="">
+        <input type="hidden" name="referrer" id="f-referrer" value="">
+        <input type="hidden" name="landing_page" id="f-landing-page" value="">
 
         <div class="form-row">
           <div class="field">
@@ -783,6 +1099,12 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
           <div class="field">
             <label for="f-interest">Product interest <abbr title="required">*</abbr></label>
             <select id="f-interest" name="interest" required>
+              <option value="devices">Beauty &amp; Aesthetic Devices (Non-Medical)</option>
+              <option value="packaging">Cosmetic Packaging &amp; Containers</option>
+              <option value="filters">Water, Shower &amp; Outdoor Filters</option>
+              <option value="auto-films">Auto Aftermarket Parts &amp; Industrial Films</option>
+              <option value="industrial-dental">Industrial Machinery, Precision Tooling &amp; Dental Supplies</option>
+              <option value="copper">Processed Copper (Tubes, Wires, Busbars &mdash; no raw cathodes or scrap)</option>
               <option value="beauty">K-Beauty &amp; Derma</option>
               <option value="food">K-Food &amp; Snacks</option>
               <option value="outdoor">K-Outdoor &amp; Lifestyle</option>
@@ -835,9 +1157,11 @@ body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(
       </a>
       <nav class="footer-nav" aria-label="Footer">
         <a href="#pillars">Pillars</a>
+        <a href="#categories">Categories</a>
         <a href="#verticals">Verticals</a>
         <a href="#process">Process</a>
         <a href="#why">Why KORVA</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -889,6 +1213,63 @@ var KORVA_CONFIG = {
   document.querySelectorAll('[data-korva-phone]').forEach(function (el) {
     if (el.tagName === 'A') { el.href = 'tel:' + CONFIG.phoneTel.replace(/[^+\d]/g, ''); el.textContent = CONFIG.phoneDisplay; }
     else { el.textContent = CONFIG.phoneDisplay; }
+  });
+
+
+  /* ---------- Inbound attribution: utm_* + referrer (hidden fields -> form payload) ---------- */
+  var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  var track = {};
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    var saved = null;
+    try { saved = JSON.parse(window.sessionStorage.getItem('korva_track') || 'null'); } catch (err1) { saved = null; }
+    TRACK_KEYS.forEach(function (k) {
+      var v = qs.get(k);
+      if (v) { track[k] = v.slice(0, 120); }
+    });
+    if (!Object.keys(track).length && saved) {
+      TRACK_KEYS.forEach(function (k) { if (saved[k]) { track[k] = saved[k]; } });
+    }
+    var prevRef = (saved && saved.referrer && saved.referrer !== 'direct') ? saved.referrer : '';
+    var refNow = prevRef || document.referrer || '';
+    var sameHost = refNow && refNow.indexOf(window.location.origin) === 0;
+    if (!Object.keys(track).length) {
+      if (refNow && !sameHost) {
+        try { track.utm_source = new URL(refNow).hostname.replace(/^www\./, ''); } catch (err2) { track.utm_source = 'referral'; }
+        track.utm_medium = 'referral';
+      } else {
+        track.utm_source = 'direct';
+        track.utm_medium = 'none';
+      }
+    }
+    var firstLanding = (saved && saved.landing_page) || (window.location.pathname + window.location.search);
+    saved = { referrer: refNow || 'direct', landing_page: firstLanding };
+    TRACK_KEYS.forEach(function (k) { if (track[k]) { saved[k] = track[k]; } });
+    try { window.sessionStorage.setItem('korva_track', JSON.stringify(saved)); } catch (err4) { /* private mode */ }
+    track.referrer = saved.referrer;
+    track.landing_page = saved.landing_page;
+  } catch (err3) {
+    track.utm_source = 'direct';
+    track.utm_medium = 'none';
+    track.referrer = document.referrer || 'direct';
+    track.landing_page = window.location.pathname;
+  }
+  var setHidden = function (id, value) {
+    var el = document.getElementById(id);
+    if (el) { el.value = value || ''; }
+  };
+  setHidden('f-utm-source', track.utm_source);
+  setHidden('f-utm-medium', track.utm_medium);
+  setHidden('f-utm-campaign', track.utm_campaign);
+  setHidden('f-referrer', track.referrer);
+  setHidden('f-landing-page', track.landing_page);
+  var hiddenVal = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
+
+  /* Language switch keeps the current campaign query string */
+  document.querySelectorAll('.lang-switch a').forEach(function (a) {
+    if (window.location.search) {
+      a.href = a.getAttribute('href').split('?')[0] + window.location.search;
+    }
   });
 
   /* ---------- Mobile navigation ---------- */
@@ -981,6 +1362,9 @@ var KORVA_CONFIG = {
         'Country: ' + country,
         'Role: ' + roleLabel,
         'Product interest: ' + interestLabel,
+        'Source (UTM source / medium / campaign): ' + [hiddenVal('f-utm-source'), hiddenVal('f-utm-medium'), hiddenVal('f-utm-campaign')].join(' / '),
+        'Referrer: ' + hiddenVal('f-referrer'),
+        'Landing page: ' + hiddenVal('f-landing-page'),
         '',
         'Message:',
         message
@@ -1005,6 +1389,11 @@ var KORVA_CONFIG = {
         Country: country,
         Role: roleLabel,
         'Product interest': interestLabel,
+        'UTM source': hiddenVal('f-utm-source'),
+        'UTM medium': hiddenVal('f-utm-medium'),
+        'UTM campaign': hiddenVal('f-utm-campaign'),
+        'Referrer': hiddenVal('f-referrer'),
+        'Landing page': hiddenVal('f-landing-page'),
         Message: message
       };
 
