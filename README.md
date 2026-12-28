@@ -7,13 +7,13 @@ Static website for **KORVA**, a South Korea-based export sourcing desk. English 
 - **Old Korean links (`?lang=ko`):** https://korvaglobal.com/?lang=ko redirects straight to `/ko/` (hash kept), so links already sent in Korean emails keep working.
 - **Custom domain:** https://korvaglobal.com (GitHub Pages custom domain via the repo-root `CNAME` file; the previous `github.io` address redirects to this domain)
 - **Repository:** https://github.com/maryyou0223-coder/korva-global (public, GitHub Pages from `main` / root)
-- **Deployed files:** `index.html` (EN), `ko/index.html` (KO), `favicon.svg`, `assets/og-korva-en.png`, `assets/og-korva-ko.png` (1200×630 share cards), `robots.txt`, `sitemap.xml`
+- **Deployed files:** `index.html` (EN), `ko/index.html` (KO), `favicon.svg`, `assets/og-korva-en.png`, `assets/og-korva-ko.png` (1200×630 share cards), `robots.txt`, `sitemap.xml`, `googlef6361864f726b448.html` (Google Search Console HTML verification), `ac778d7598c7e9ac921aa50b75d554af.txt` (IndexNow key file)
 
-Both pages carry `<link rel="canonical">` and the three `hreflang` alternates (`en`, `ko`, `x-default`), plus language-specific `<title>`, description, keywords, Open Graph and Twitter (`summary_large_image`) tags with a 1200×630 share image, and JSON-LD (`@graph`: `Organization` + `Service` + `FAQPage`). The language switch in the header is a plain link: `한국어` → `./ko/` on the English page, `EN` → `../` on the Korean page; when the page is opened with a query string (e.g. `?utm_source=linkedin`), the switch keeps it.
+Both pages carry `<link rel="canonical">` and the three `hreflang` alternates (`en`, `ko`, `x-default`), plus language-specific `<title>`, description, keywords, Open Graph and Twitter (`summary_large_image`) tags with a 1200×630 share image, a `google-site-verification` meta tag, and JSON-LD (`@graph`: `Organization` + `WebSite` + `WebPage` + `BreadcrumbList` + `Service` + `FAQPage`). The language switch in the header is a plain link: `한국어` → `./ko/` on the English page, `EN` → `../` on the Korean page; when the page is opened with a query string (e.g. `?utm_source=linkedin`), the switch keeps it.
 
 ## Page structure (both languages)
 
-01 Pillars → 02 High-Margin Non-Food Categories (beauty & aesthetic devices (non-medical), cosmetic packaging & containers, water/shower/outdoor filters, auto aftermarket parts & industrial films (PPF/window/protective), industrial machinery/automation/precision tooling & dental supplies, processed copper (tubes, wires, busbars — no raw cathodes or scrap)) → 03 Product Verticals (K-Beauty & Derma, K-Food & Snacks, K-Outdoor & Lifestyle) → 04 How It Works → 05 Why KORVA → 06 FAQ (5 buyer questions + 4 manufacturer questions, matching the `FAQPage` JSON-LD) → 07 Contact Desk.
+01 Pillars → 02 High-Margin Non-Food Categories (beauty & aesthetic devices (non-medical), cosmetic packaging & containers, water/shower/outdoor filters, auto aftermarket parts & industrial films (PPF/window/protective), industrial machinery/automation/precision tooling & dental supplies, processed copper (tubes, wires, busbars — no raw cathodes or scrap)) → 03 Product Verticals (K-Beauty & Derma, K-Food & Snacks, K-Outdoor & Lifestyle) → 04 How It Works → 05 Why KORVA → 06 FAQ (7 buyer questions + 4 manufacturer questions, matching the `FAQPage` JSON-LD) → 07 Contact Desk.
 
 The page states that KORVA is open to **all legal B2B categories — two-way export & import sourcing** (including overseas suppliers entering Korea); the six non-food cards are **featured examples**. The inquiry form's **Product interest** dropdown lists the six non-food categories first, then the three original verticals and "Other / Any Legal B2B Category" (KO: "기타 · 전 품목 · 복수 품목").
 
@@ -25,6 +25,8 @@ The page states that KORVA is open to **all legal B2B categories — two-way exp
 ## Crawl files
 
 - `robots.txt`: `Allow: /` + `Sitemap: https://korvaglobal.com/sitemap.xml`
+- `ac778d7598c7e9ac921aa50b75d554af.txt`: IndexNow key file (root); key `ac778d7598c7e9ac921aa50b75d554af`
+- `googlef6361864f726b448.html`: Google Search Console HTML verification file (root); keep it in place
 - `sitemap.xml`: `/` and `/ko/` with `lastmod`, `changefreq`, and `xhtml:link` hreflang alternates (`en`, `ko`, `x-default`).
 
 ## Inbound attribution (UTM / referrer) on the inquiry form
