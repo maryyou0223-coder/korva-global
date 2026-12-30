@@ -422,6 +422,7 @@ html[lang="ko"] .term-badge{letter-spacing:.06em}
 
 /* ---------- Landing pages (added 2026-12-31) ---------- */
 .lhero{padding-top:calc(var(--header-h) + 30px)}
+.lhero .container{position:relative;z-index:1}
 .lhero .hero-copy{max-width:900px;padding-bottom:clamp(44px,6vw,78px)}
 .lhero h1{font-size:clamp(2.05rem,4.1vw,3.3rem)}
 .lhero .lede{margin-bottom:30px}
