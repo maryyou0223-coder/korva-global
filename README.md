@@ -9,6 +9,17 @@ Static website for **KORVA**, a South Korea-based export sourcing desk. English 
 - **Repository:** `korva-global` on GitHub (public; GitHub Pages from `main` / root)
 - **Deployed files:** `index.html` (EN), `ko/index.html` (KO), `favicon.svg`, `assets/og-korva-en.png`, `assets/og-korva-ko.png` (1200×630 share cards), `robots.txt`, `sitemap.xml`, `googlef6361864f726b448.html` (Google Search Console HTML verification), `ac778d7598c7e9ac921aa50b75d554af.txt` (IndexNow key file)
 
+## SEO landing pages (added 2026-12-31)
+
+Four keyword landing pages share the site's design system through `assets/korva-landing.css` (base CSS copied from the home page + landing components) and link back to the home contact form:
+
+- `/k-beauty-sourcing/` — `k-beauty-sourcing/index.html` — K-Beauty OEM, ODM & wholesale sourcing (EN)
+- `/k-food-export/` — `k-food-export/index.html` — K-Food wholesale & export sourcing (EN)
+- `/packaging-devices-sourcing/` — `packaging-devices-sourcing/index.html` — cosmetic packaging, beauty devices & industrial sourcing (EN; anchors `#packaging`, `#devices`, `#industrial` are linked from the home category cards)
+- `/ko/export-matching/` — `ko/export-matching/index.html` — 국내 제조사 해외 바이어 연결·수출 판로 지원 (KO)
+
+Each landing page has its own `<title>`, meta description, `<h1>`, canonical, Open Graph/Twitter tags and JSON-LD (`Organization` + `WebPage` + `BreadcrumbList` + `Service` + `FAQPage`). `llms.txt` at the root summarises KORVA and links all six pages for AI search engines. `/` and `/ko/` category cards and footer menus link to the landing pages.
+
 Both pages carry `<link rel="canonical">` and the three `hreflang` alternates (`en`, `ko`, `x-default`), plus language-specific `<title>`, description, keywords, Open Graph and Twitter (`summary_large_image`) tags with a 1200×630 share image, a `google-site-verification` meta tag, a `msvalidate.01` (Bing) meta tag, a `naver-site-verification` meta tag, and JSON-LD (`@graph`: `Organization` + `WebSite` + `WebPage` + `BreadcrumbList` + `Service` + `FAQPage`). The language switch in the header is a plain link: `한국어` → `./ko/` on the English page, `EN` → `../` on the Korean page; when the page is opened with a query string (e.g. `?utm_source=linkedin`), the switch keeps it.
 
 ## Page structure (both languages)
@@ -28,7 +39,8 @@ The page states that KORVA is open to **all legal B2B categories — two-way exp
 - `robots.txt`: `Allow: /` + `Sitemap: https://korvaglobal.com/sitemap.xml`
 - `ac778d7598c7e9ac921aa50b75d554af.txt`: IndexNow key file (root); key `ac778d7598c7e9ac921aa50b75d554af`
 - `googlef6361864f726b448.html`: Google Search Console HTML verification file (root); keep it in place
-- `sitemap.xml`: `/` and `/ko/` with `lastmod`, `changefreq`, and `xhtml:link` hreflang alternates (`en`, `ko`, `x-default`).
+- `sitemap.xml`: six URLs (`/`, `/ko/`, `/k-beauty-sourcing/`, `/k-food-export/`, `/packaging-devices-sourcing/`, `/ko/export-matching/`) with `lastmod`, `changefreq`, and `xhtml:link` hreflang alternates.
+- `llms.txt`: plain-Markdown summary for AI search engines (ChatGPT, Perplexity, Claude) with the six page URLs, categories, terms and the public email.
 
 ## Inbound attribution (UTM / referrer) on the inquiry form
 

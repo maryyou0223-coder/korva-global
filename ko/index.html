@@ -100,7 +100,7 @@
         "코르바",
         "KORVA"
       ],
-      "description": "코르바(KORVA) — 한국 수출 중개·수출 에이전트 데스크. 해외 바이어와 검증된 한국 제조사를 연결하는 해외 수출 소싱, 무역 중개, 해외 공급사 한국 진출·수입 소싱.",
+      "description": "코르바(KORVA) — 한국 수출 중개 에이전트 데스크. 해외 바이어와 검증된 한국 제조사를 연결하는 해외 수출 소싱, 무역 중개, 해외 공급사 한국 진출·수입 소싱.",
       "publisher": {
         "@id": "https://korvaglobal.com/#organization"
       },
@@ -665,6 +665,12 @@ html[lang="ko"] .term-badge{letter-spacing:.06em}
 .profile-list>div{grid-template-columns:112px 1fr}
 .profile-list dt{letter-spacing:.1em}
 @media (max-width:640px){.profile-list>div{grid-template-columns:96px 1fr}}
+
+/* ---------- Internal links to landing pages (2026-12-31) ---------- */
+.vertical h3 a{color:inherit;text-decoration:none}
+.vertical h3 a:hover{color:var(--gold-deep)}
+.card-more{display:inline-flex;align-items:center;gap:8px;margin-top:18px;width:fit-content;font-family:var(--font-display);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);text-decoration:none;border-bottom:1px solid rgba(197,160,89,.5);padding-bottom:3px;transition:color .2s,border-color .2s}
+.card-more:hover{color:var(--navy-900);border-color:var(--navy-900)}
 </style>
 </head>
 <body>
@@ -721,7 +727,7 @@ html[lang="ko"] .term-badge{letter-spacing:.06em}
         코르바 KORVA · 글로벌 무역·소싱 · 대한민국
       </p>
       <h1 id="hero-title">해외 유통사와 검증된 한국 제조사를 <em>직접</em> 연결합니다.</h1>
-      <p class="lede">코르바(KORVA)는 대한민국에 기반을 둔 수출 중개·수출 에이전트이자 해외 수출 소싱 데스크입니다. 해외 바이어 연결과 한국 제조사 소싱을 맡아 요청하신 조건에 맞는 제조사를 찾아 직접 소개합니다. 계약과 결제, 선적은 바이어가 직접 진행합니다.</p>
+      <p class="lede">코르바(KORVA)는 대한민국에 기반을 둔 수출 중개 에이전트이자 해외 수출 소싱 데스크입니다. 해외 바이어 연결과 한국 제조사 소싱을 맡아 요청하신 조건에 맞는 제조사를 찾아 직접 소개합니다. 계약과 결제, 선적은 바이어가 직접 진행합니다.</p>
       <p class="hero-open">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
         <span>합법 B2B 전 품목 · 수출·수입 소싱 양방향 오픈 — 한국 제조사 수출과 해외 공급사의 한국 진출(수입 소싱) 모두.</span>
@@ -848,7 +854,7 @@ html[lang="ko"] .term-badge{letter-spacing:.06em}
         <div class="v-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="9" width="8" height="12" rx="1.8"/><path d="M10 9V6h4v3"/><path d="M10.5 5.5V3h3v2.5"/><path d="M10.5 13.5h3"/></svg>
         </div>
-        <h3>K-뷰티·스킨케어</h3>
+        <h3><a href="/k-beauty-sourcing/" hreflang="en" lang="en">K-뷰티·스킨케어</a></h3>
         <p>스킨케어, 더마 화장품, 색조 화장품, 베이비 케어를 한국 OEM·ODM 제조사에서 소싱합니다.</p>
         <ul class="tags">
           <li>스킨케어</li>
@@ -856,13 +862,14 @@ html[lang="ko"] .term-badge{letter-spacing:.06em}
           <li>색조 화장품</li>
           <li>베이비 케어</li>
         </ul>
+        <a class="card-more" href="/k-beauty-sourcing/" hreflang="en" lang="en">K-Beauty sourcing (EN) <span aria-hidden="true">&rarr;</span></a>
       </article>
 
       <article class="vertical reveal">
         <div class="v-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 7.5c-.6-.8-.6-1.5 0-2.4M13 7.5c-.6-.8-.6-1.5 0-2.4M20.5 16.5c0 1.7-1.2 2.5-2.5 2.5"/></svg>
         </div>
-        <h3>K-푸드·음료</h3>
+        <h3><a href="/k-food-export/" hreflang="en" lang="en">K-푸드·음료</a></h3>
         <p>김, 스낵, 가정간편식(HMR), 음료, 냉동식품을 수입사·유통사를 위해 소싱합니다.</p>
         <ul class="tags">
           <li>김</li>
@@ -871,13 +878,14 @@ html[lang="ko"] .term-badge{letter-spacing:.06em}
           <li>음료</li>
           <li>냉동식품</li>
         </ul>
+        <a class="card-more" href="/k-food-export/" hreflang="en" lang="en">K-Food export sourcing (EN) <span aria-hidden="true">&rarr;</span></a>
       </article>
 
       <article class="vertical reveal">
         <div class="v-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="12" height="10" rx="2"/><rect x="8" y="6" width="8" height="4" rx="1"/><path d="M10 14.5h4"/></svg>
         </div>
-        <h3>포장·소재</h3>
+        <h3><a href="/packaging-devices-sourcing/#packaging" hreflang="en" lang="en">포장·소재</a></h3>
         <p>에어리스 용기, 자, 튜브, 콤팩트, 스포이드, 2차 포장재 &mdash; 기성 규격과 주문제작 몰드 모두 대응합니다.</p>
         <ul class="tags">
           <li>에어리스</li>
@@ -885,13 +893,14 @@ html[lang="ko"] .term-badge{letter-spacing:.06em}
           <li>콤팩트</li>
           <li>주문제작 몰드</li>
         </ul>
+        <a class="card-more" href="/packaging-devices-sourcing/#packaging" hreflang="en" lang="en">Packaging sourcing (EN) <span aria-hidden="true">&rarr;</span></a>
       </article>
 
       <article class="vertical reveal">
         <div class="v-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 15 9"/><path d="m14 4 1.2 2.6L18 8l-2.8 1.4L14 12l-1.2-2.6L10 8l2.8-1.4L14 4Z"/></svg>
         </div>
-        <h3>뷰티·의료기기</h3>
+        <h3><a href="/packaging-devices-sourcing/#devices" hreflang="en" lang="en">뷰티·의료기기</a></h3>
         <p>홈케어·에스테틱 미용기기(비의료), 살롱 장비, 치과 소모품·용품, 그리고 인증을 갖춘 공장의 의료기기 OEM·ODM 라인.</p>
         <ul class="tags">
           <li>홈케어 기기</li>
@@ -899,13 +908,14 @@ html[lang="ko"] .term-badge{letter-spacing:.06em}
           <li>LED 기기</li>
           <li>치과 소모품</li>
         </ul>
+        <a class="card-more" href="/packaging-devices-sourcing/#devices" hreflang="en" lang="en">Beauty device sourcing (EN) <span aria-hidden="true">&rarr;</span></a>
       </article>
 
       <article class="vertical reveal">
         <div class="v-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>
         </div>
-        <h3>라이프스타일·산업재</h3>
+        <h3><a href="/packaging-devices-sourcing/#industrial" hreflang="en" lang="en">라이프스타일·산업재</a></h3>
         <p>정수·샤워·캠핑 필터, 자동차 부품·산업용 필름(PPF·윈도우·보호), 기계·자동화·정밀 금형, 구리 가공품(동파이프·동선·버스바).</p>
         <ul class="tags">
           <li>필터</li>
@@ -914,12 +924,13 @@ html[lang="ko"] .term-badge{letter-spacing:.06em}
           <li>정밀 금형</li>
           <li>구리 가공품</li>
         </ul>
+        <a class="card-more" href="/packaging-devices-sourcing/#industrial" hreflang="en" lang="en">Industrial sourcing (EN) <span aria-hidden="true">&rarr;</span></a>
       </article>
     </div>
 
     <p class="vertical-note reveal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-      <span>K-아웃도어 &mdash; 캠핑 장비, 무화염 조리기구, 생활용품 &mdash; 도 함께 소싱합니다. 목록에 없는 품목도 합법 B2B라면 환영합니다. 한국 제조사 수출과 해외 공급사의 한국 진출 모두 문의해 주십시오.</span>
+      <span>K-아웃도어 &mdash; 캠핑 장비, 무화염 조리기구, 생활용품 &mdash; 도 함께 소싱합니다. 목록에 없는 품목도 합법 B2B라면 환영합니다. 한국 제조사 수출과 해외 공급사의 한국 진출 모두 문의해 주십시오. <a href="/ko/export-matching/">국내 제조사이신가요? 해외 바이어 연결·수출 판로 지원 안내 &rarr;</a></span>
     </p>
   </div>
 </section>
@@ -1002,6 +1013,7 @@ html[lang="ko"] .term-badge{letter-spacing:.06em}
           <div class="term-row"><dt>실명 공개</dt><dd>바이어 실명은 소개를 승인한 뒤에만 공유합니다.</dd></div>
           <div class="term-row"><dt>지원</dt><dd>해외 바이어 발굴, 영문 제안·통역, 후속 응대.</dd></div>
         </dl>
+        <a class="card-more" href="/ko/export-matching/">국내 제조사 수출 판로 지원 안내 <span aria-hidden="true">&rarr;</span></a>
       </article>
     </div>
 
@@ -1339,6 +1351,10 @@ html[lang="ko"] .term-badge{letter-spacing:.06em}
         <a href="#why">왜 KORVA</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">문의</a>
+        <a href="/ko/export-matching/">제조사 수출 매칭</a>
+        <a href="/k-beauty-sourcing/" hreflang="en" lang="en">K-Beauty Sourcing</a>
+        <a href="/k-food-export/" hreflang="en" lang="en">K-Food Export</a>
+        <a href="/packaging-devices-sourcing/" hreflang="en" lang="en">Packaging &amp; Devices</a>
       </nav>
     </div>
     <div class="footer-bottom">
