@@ -48,7 +48,7 @@ Hidden fields `utm_source`, `utm_medium`, `utm_campaign`, `referrer`, `landing_p
 
 ## Public email on the site
 
-Every email address shown on either page — contact card, copy button, form note, footer, `mailto:` links and JSON-LD (Organization + ContactPoint) — is the single public address **`korva.trade@outlook.com`**. No other address appears in visible text or schema. The contact card has a one-click copy button (with a toast confirmation). No phone number is published on the site.
+Every email address shown on either page — contact card, copy button, form note, footer, `mailto:` links and JSON-LD (Organization + ContactPoint) — is the single public address **`trade@korvaglobal.com`**. No other address appears in visible text or schema. The contact card has a one-click copy button (with a toast confirmation). No phone number is published on the site.
 
 ## Inquiry form (FormSubmit — free, no account, no card)
 
@@ -64,7 +64,7 @@ Both forms post with JavaScript (`fetch`) to the FormSubmit AJAX endpoint and st
 - Endpoint: `https://formsubmit.co/ajax/edf76fd9930272260be7ec1d860d8d78`
 - `_replyto` = the visitor's email so a reply goes straight to them; `_subject` = "KORVA Buyer Sourcing Inquiry — …" or "KORVA Supplier Export Inquiry — …" (Korean equivalents on `/ko/`); `_template: table`, `_captcha: false`, `_honey` (hidden honeypot field, bots that fill it are silently ignored).
 - Success: inline message (`Inquiry received…` / `문의가 접수되었습니다…`), form resets.
-- Failure / blocked network: inline error + panel with a copy button for `korva.trade@outlook.com` and a `mailto:` fallback link pre-filled with the message.
+- Failure / blocked network: inline error + panel with a copy button for `trade@korvaglobal.com` and a `mailto:` fallback link pre-filled with the message.
 - Without JavaScript the form still posts natively to `https://formsubmit.co/edf76fd9930272260be7ec1d860d8d78` (FormSubmit page).
 - **Activation:** the first submission to a new address makes FormSubmit send an "Activate Form" email to the internal KORVA delivery mailbox. Submissions are only delivered after that link is clicked; until then the AJAX call answers `success: "false"` and the page shows the direct-email fallback. Check the inbox/spam for "Activate Form" if the form stops delivering.
 - FormSubmit keeps submissions on its side for 30 days (per its documentation) and forwards them by email. The page note says the inquiry is delivered by email to the KORVA trade desk and used only to reply.
@@ -75,7 +75,7 @@ Edit the `KORVA_CONFIG` block near the top of the `<script>` at the bottom of **
 
 ```js
 var KORVA_CONFIG = {
-  email: "korva.trade@outlook.com",        // single public email · all inquiries (form destination unchanged)
+  email: "trade@korvaglobal.com",        // single public email · all inquiries (form destination unchanged)
   formEndpoint: "https://formsubmit.co/ajax/edf76fd9930272260be7ec1d860d8d78"   // delivery mailbox — keep as is
 };
 ```
@@ -86,10 +86,10 @@ All `[data-korva-email]` displays/links follow this value. When an address chang
 - the `<form … action="https://formsubmit.co/…">` attribute, the hidden `_subject` value, the copy buttons (`data-copy`) and the `_honey`/form-note text
 - the `mailto:` fallback link
 
-Searching for `korva.trade` finds every spot in both files.
+Searching for `trade@korvaglobal.com` finds every spot across the pages and `llms.txt`.
 
 ## Notes
 
 - No analytics, no cookies, no external scripts other than Google Fonts, the Pretendard CDN and the FormSubmit request made only when the visitor submits the form.
-- No fabricated company registration number, legal entity suffix, office address, staff count, revenue or partner numbers are used. Stated facts: KORVA export sourcing desk, South Korea; one public contact email `korva.trade@outlook.com` (the FormSubmit delivery mailbox is internal and not shown on the page); $0 sourcing fee and direct manufacturer contracts for buyers; manufacturer terms — no upfront cost, 3% of FOB on successful orders (repeat orders included, until the trade relationship ends); direct contracts/payment between buyer and manufacturer.
+- No fabricated company registration number, legal entity suffix, office address, staff count, revenue or partner numbers are used. Stated facts: KORVA export sourcing desk, South Korea; one public contact email `trade@korvaglobal.com` (the FormSubmit delivery mailbox is internal and not shown on the page); $0 sourcing fee and direct manufacturer contracts for buyers; manufacturer terms — no upfront cost, 3% of FOB on successful orders (repeat orders included, until the trade relationship ends); direct contracts/payment between buyer and manufacturer.
 - 2026-12-30 upgrade: Buyer/Supplier smart inquiry form, three operating principles, five category axes, four-step process, buyer/manufacturer trade-terms comparison, seven-item practical FAQ (visible and JSON-LD in sync), email copy button with toast, personal phone number removed from both pages and JSON-LD.
